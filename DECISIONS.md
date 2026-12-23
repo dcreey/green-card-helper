@@ -1,8 +1,8 @@
 # Decisions (made overnight without the owner; each can be reversed)
 
 1. **February 29 anniversaries become March 1.** "Resident since February 29, 2024" + 5 years = March 1, 2029 (Foundation would say February 28). The later day means a filing date can never be a day too early; USCIS's calculator may say February 28. Lawyer to confirm. (`CivilDate.adding(years:)`)
-2. **Thresholds are day counts, not calendar months.** 181+ days abroad = "over 180 days" and "more than 6 months"; 365+ = "a year or more." In a leap year this warns one day earlier than a calendar year would. Conservative on purpose.
-3. **Departure and return days count as days in the US**, as USCIS says for physical presence. Applied to every count (180 days, 6 months, 1 year too), though the Policy Manual says it for physical presence only.
+2. **Travel thresholds use elapsed calendar days, and resolve early.** "Over 180 days / more than 6 months" = more than 180 days from departure to return (return − departure); "1 year or more" = returning on or after the 1-year anniversary of departure. Return-by dates: departure + 180 days, and the anniversary − 1 day. This makes each warning a day earlier than counting days abroad would, on purpose: missing the 180-day or 1-year line costs far more than coming back a day early. (An earlier version applied the physical-presence count here and showed return-by dates a day late; fixed after review.)
+3. **Physical presence uses the USCIS count**: departure and return days are days in the US (Policy Manual Vol. 12, Part D, Ch. 4), for the 913/548-day totals and the "days abroad" numbers shown on trips.
 4. **I-751/I-829 window = expiry − 90 days through expiry − 1 day** (exactly 90 days, the same counting as USCIS's N-400 example). The app calls the day before expiry the last day, though USCIS may accept a filing dated on the expiry date.
 5. **I-90 window opens on the first day from which 6 calendar months later reaches the expiry date** (August 31 expiry → March 1).
 6. **No 90-day early filing on top of the post-absence date** (return + 4 years 1 day). No source says early filing applies there; leaving it off can only make the date later.
@@ -15,7 +15,7 @@
 13. **Rules as one bundled JSON file**, English and Spanish side by side, each with citation, sources (each marked verified or not), `lastChecked`, and `lawyerReviewed: false`. No remote updates (that would need a network call); a rule change ships as an app update.
 14. **Spanish UI strings via `Localizable.strings` generated from `tools/es_strings.py`** (English text as the key) instead of a String Catalog: a String Catalog only fills itself in inside the Xcode app, and xcodebuild's export missed most strings. CI fails if any UI string lacks Spanish.
 15. **Selective Service asks "applies to me (male…)"** rather than asking sex directly, and the reminder says "check you're registered" because registration is becoming automatic (FY2026 NDAA) and its rollout was unsettled on 2026-12-22.
-16. **Reminders at 9 a.m. local**, at most 40 pending (iOS allows 64), only future ones; rescheduled from scratch on every change.
+16. **Reminders at 9 a.m. local**, at most 40 pending (iOS allows 64), only future ones; rescheduled from scratch on every change, every time the app comes to the foreground, and right after the user grants notification permission.
 17. **Demo mode** (`-demo` launch argument) shows made-up data for screenshots and is never saved or turned into reminders.
 18. **Storage**: one JSON file in Application Support with complete file protection. No iCloud sync (would add an account dependency); export/backup is a next step.
 19. **Legal help links**: the two DOJ lists USCIS points to, the nonprofit National Immigration Legal Services Directory, and USCIS's "find legal services / avoid scams" page. No paid lawyer directories.

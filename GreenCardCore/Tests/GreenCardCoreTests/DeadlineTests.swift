@@ -100,8 +100,8 @@ final class DeadlineTests: XCTestCase {
         p.trips = [Trip(departed: d("2026-12-01"), returned: nil),
                    Trip(departed: d("2027-06-01"), returned: d("2028-01-15"))] // planned, 227 days abroad
         let all = DeadlineCalculator.all(p, today: today)
-        XCTAssertEqual(all.first { $0.kind == .tripReturn180 }?.opens, d("2027-05-31"))
-        XCTAssertEqual(all.first { $0.kind == .tripReturnOneYear }?.opens, d("2027-12-01"))
+        XCTAssertEqual(all.first { $0.kind == .tripReturn180 }?.opens, d("2027-05-30"))
+        XCTAssertEqual(all.first { $0.kind == .tripReturnOneYear }?.opens, d("2027-11-30"))
         XCTAssertEqual(all.first { $0.kind == .reentryPermit }?.opens, d("2027-03-03"))
     }
 
@@ -150,8 +150,8 @@ final class ReminderTests: XCTestCase {
         var p = Profile(residentSince: d("2017-06-01"), cardExpires: d("2035-06-01"))
         p.trips = [Trip(departed: d("2026-12-01"), returned: nil)]
         let plan = ReminderPlanner.plan(p, today: today)
-        XCTAssertTrue(plan.contains(PlannedReminder(kind: .trip170, fireOn: d("2027-05-20"), about: d("2027-05-31"))))
-        XCTAssertTrue(plan.contains(PlannedReminder(kind: .trip355, fireOn: d("2027-11-21"), about: d("2027-12-01"))))
+        XCTAssertTrue(plan.contains(PlannedReminder(kind: .trip170, fireOn: d("2027-05-20"), about: d("2027-05-30"))))
+        XCTAssertTrue(plan.contains(PlannedReminder(kind: .trip355, fireOn: d("2027-11-21"), about: d("2027-11-30"))))
     }
 }
 

@@ -34,7 +34,7 @@ Researched 2026-12-22 from official sources (USCIS pages and Policy Manual, the 
 - **Abandonment.** Even short trips can lead to a finding of abandonment if the person's life appears to be elsewhere (USCIS travel page: ties, employment, filing taxes as a resident).
 - **Reentry permit (I-131).** Valid 2 years from issuance (8 CFR 223.3(a)(1)); must be physically present in the US when filing and complete biometrics before leaving (I-131 instructions, per USCIS search result and AAO decisions); not renewable from abroad; filed by mail.
 - **N-470.** Preserves continuous residence (not physical presence) for certain employment abroad; must be filed before a continuous year abroad (USCIS N-470 page).
-- **App.** Thresholds in days abroad: 181+ = "over 180 days / more than 6 months"; 365+ = "a year or more". Return-by dates: departure + 181 days (stays at 180 abroad) and departure + 365 days (stays under a year, conservative in leap years). Ongoing trips get reminders on days 150, 170, 335 and 355. Planned trips of 181+ days get a reentry-permit reminder 90 days before departure.
+- **App.** Travel thresholds use elapsed days from departure (resolving a day early on purpose): more than 180 days = "over 180 days / more than 6 months"; returning on or after the departure anniversary = "a year or more". Return-by dates: departure + 180 days, and the anniversary − 1 day. Physical presence keeps the USCIS count. Ongoing trips get reminders on days 150, 170, 335 and 355. Planned trips over 180 days get a reentry-permit reminder 90 days before departure.
 
 ## 5. Naturalization timing
 
@@ -46,9 +46,9 @@ Researched 2026-12-22 from official sources (USCIS pages and Policy Manual, the 
 - **App algorithm** (`NaturalizationCalculator`, all tested):
   1. early = resident since + N years − 90 days;
   2. 3-year path: no earlier than marriage + 3 years and spouse's citizenship + 3 years (the 90-day window doesn't shorten these);
-  3. each trip of 365+ days abroad: no earlier than return + 4y 1d (2y 1d), with the 4y 6m (2y 6m) date shown too; 90-day early filing is not applied on top (no source says it is);
+  3. each trip of a year or more (return on or after the departure anniversary): no earlier than return + 4y 1d (2y 1d), with the 4y 6m (2y 6m) date shown too; 90-day early filing is not applied on top (no source says it is);
   4. physical presence counted backward from the filing date over N years, counted only from the resident-since date; if short of 913/548, move the date later until it's met (assuming no further trips);
-  5. warnings for 181–364-day trips in the period, being abroad now, state residence not met, no state date.
+  5. warnings for trips of more than 180 days but under a year in the period, being abroad now, state residence not met, no state date.
 
 ## 6. Selective Service
 

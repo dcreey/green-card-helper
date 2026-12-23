@@ -65,12 +65,17 @@ final class NaturalizationTests: XCTestCase {
         XCTAssertEqual(r.dateWithoutPresumption, d("2025-08-01"))
     }
 
-    func testExactly364DaysAbroadIsNotABreak() {
+    func testReturnDayBeforeAnniversaryIsNotABreakButAnniversaryIs() {
         let dep = d("2023-01-01")
-        let trips = [Trip(departed: dep, returned: dep.adding(days: 365))] // 364 days abroad
-        let r = NaturalizationCalculator.compute(profile(since: "2021-01-01", trips: trips), path: .fiveYear, today: today)!
-        XCTAssertNotEqual(r.limitingFactor, .longAbsence)
-        XCTAssertEqual(r.warnings, [.presumedBreak(daysAbroad: 364, departed: dep)])
+        let before = NaturalizationCalculator.compute(profile(since: "2021-01-01", trips: [Trip(departed: dep, returned: d("2023-12-31"))]),
+                                                      path: .fiveYear, today: today)!
+        XCTAssertNotEqual(before.limitingFactor, .longAbsence)
+        XCTAssertEqual(before.warnings, [.presumedBreak(daysAbroad: 363, departed: dep)])
+        let on = NaturalizationCalculator.compute(profile(since: "2021-01-01", trips: [Trip(departed: dep, returned: d("2024-01-01"))]),
+                                                  path: .fiveYear, today: today)!
+        XCTAssertEqual(on.limitingFactor, .longAbsence)
+        XCTAssertEqual(on.earliestFiling, d("2028-01-02"))
+        XCTAssertEqual(on.warnings, [.brokenResidence(daysAbroad: 364, departed: dep)])
     }
 
     func testPhysicalPresenceShortfallPushesDateLater() {

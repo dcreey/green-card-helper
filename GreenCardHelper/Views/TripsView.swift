@@ -51,7 +51,7 @@ struct TripRow: View {
 
     var body: some View {
         let days = trip.daysAbroad(today: today)
-        let level = Absence.level(daysAbroad: days)
+        let level = Absence.level(trip, today: today)
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(trip.note.isEmpty ? String(localized: "Trip") : trip.note).font(.headline)
@@ -100,9 +100,9 @@ struct TripEditor: View {
                 }
                 if !valid { Text("The return date must be on or after the departure date.").foregroundStyle(.red).font(.footnote) }
                 Section {
-                    let days = (stillAbroad ? Trip(departed: trip.departed, returned: nil) : trip).daysAbroad(today: .today())
-                    LabeledContent("Days abroad", value: "\(days)")
-                    switch Absence.level(daysAbroad: days) {
+                    let t = stillAbroad ? Trip(departed: trip.departed, returned: nil) : trip
+                    LabeledContent("Days abroad", value: "\(t.daysAbroad(today: .today()))")
+                    switch Absence.level(t, today: .today()) {
                     case .oneYearOrMore: Text("A year or more: your card is no longer an entry document, and continuous residence for citizenship is broken.").foregroundStyle(.red)
                     case .overSixMonths: Text("Over 180 days: you can be treated as seeking admission when you return, and USCIS presumes a break in continuous residence.").foregroundStyle(.orange)
                     case .none: EmptyView()

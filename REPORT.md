@@ -4,7 +4,7 @@
 
 A working iPhone app (SwiftUI, iOS 17+, English and Spanish) that sets up from a person's green card, schedules local reminders for every dated obligation found in the research, counts days abroad the way USCIS does, shows the earliest citizenship filing date on the 5-year and 3-year paths and says which rule set it, explains 18 rules in plain words with citations, official links and last-checked dates, says it is not legal advice, and links to free legal help. No account, no network code, no cost to run.
 
-- 51 unit tests for the date calculations and rule data: all pass (`swift test --package-path GreenCardCore`).
+- 51 unit tests for the date calculations and rule data: all pass (`swift test --package-path GreenCardCore`, and `xcodebuild test` on the package for macOS).
 - The app builds with `xcodebuild` (Xcode 27.3, iOS Simulator SDK) and runs in its own simulator (`green-card-helper`, iPhone 17, iOS 26.5). Screenshots of every screen in English and Spanish are in `docs/screenshots/`.
 - Rule text has **not** been reviewed by a lawyer. Every rule says so in the app.
 
@@ -16,21 +16,30 @@ A working iPhone app (SwiftUI, iOS 17+, English and Spanish) that sets up from a
 - **Selective Service is changing right now.** The FY2026 NDAA (December 2025) makes registration automatic from about December 18, 2026; reports conflict on whether the implementing rule is final, and sss.gov now splits its pages at men born on or after December 18, 2000. The app tells men to check their status at sss.gov instead of assuming.
 - **Sources that blocked automated reading**: eCFR (regulation text read on Cornell LII instead), USCIS's early filing calculator and the State Department SB-1 page (HTTP 403). These are marked unverified in `rules.json` and SOURCES.md.
 
-## What works (verified)
+## What works
 
-- Setup screen; editing details; deleting all data (Help).
-- Today: upcoming deadlines sorted by date with "open now: N days left", "in N days", "past due" (red) and, for Selective Service under 26, "late: you can still register" (orange). "I moved" sets the 10-day AR-11 deadline and reminders.
-- Citizenship: both paths, the limiting rule, anniversary and 90-day date, days present vs required with a progress bar, warnings (presumed break, broken residence, abroad now, state residence).
-- Trips: days abroad in the last 5 and 3 years, current-trip return-by dates, add/edit/delete, planned trips feed the citizenship date.
-- Rules: list and detail with official links, citation, last-checked date, "not yet reviewed by an immigration lawyer."
-- Spanish: every UI string and every rule translated; dates formatted in Spanish; checked on screen (`docs/screenshots/es-*.png`). CI fails if a string lacks a translation.
-- Demo data (`-demo`) is never saved: found and fixed a bug where it overwrote the saved profile.
-- SwiftLint (the lab's mistake-only rules) is clean.
+### Verified (seen running)
+
+- The app builds and launches in its own simulator; each screen was opened by launching into a state (`-demo`, `-tab N`, `-rule <id>`, or a made-up profile file written into the app's storage) and checked in screenshots, in English and Spanish (`docs/screenshots/`):
+  - Setup screen (fresh install).
+  - Today: deadlines sorted by date with "open now: N days left", "in N days", and for Selective Service under 26 "late: you can still register" (orange).
+  - Citizenship: 5-year and 3-year paths, the rule that set the date, anniversary and 90-day date, days present vs required, warnings (presumed break, abroad now).
+  - Trips: totals for the last 5 and 3 years, the trip list with planned trips and colors for long trips.
+  - Rules list and a rule's detail with official links, citation, last-checked date and "not yet reviewed by an immigration lawyer."
+  - Help: disclaimer and legal help directories.
+  - A made-up 2-year marriage card: the I-751 window, the 3-year path and an ongoing trip's return-by dates.
+- Saved profiles load from disk; demo data is never saved (found and fixed a bug where the demo overwrote the saved profile).
+- All 51 unit tests pass, both with `swift test` and with `xcodebuild test -scheme GreenCardCore -destination 'platform=macOS'`.
+- Every UI string and rule has Spanish; dates format in Spanish. SwiftLint (the lab's mistake-only rules) is clean.
+
+### Built, but not exercised by tapping
+
+The simulator couldn't be tapped tonight (see below), so these compile and their logic is unit-tested where it lives in GreenCardCore, but nobody has tapped through them: the Start/Save buttons, editing details, "Delete all data", adding/editing/deleting trips, the "I moved" sheet, "I reported my move", and notification permission and scheduling.
 
 ## What doesn't, or wasn't verified
 
 - **Xcode on this Mac isn't fully set up**: Xcode 27.3 needs its first-launch system components (CoreSimulator 1215.3; 1174.21 is installed), which need an administrator. Until then `xcrun simctl` and `xcodebuild test`/`run` on a simulator hang or refuse ("Simulator device support disabled"). I worked around it: built with `xcodebuild build`, then installed, launched and screenshotted with the system `simctl` binary directly, and ran the unit tests on the Mac with `swift test` (the engine is a Swift package for this reason). Several `xcodebuild -runFirstLaunch` processes are waiting on this Mac (some started by other sessions); I stopped only my own tasks. **The owner should run Xcode once (or `sudo xcodebuild -runFirstLaunch`).**
-- **Notifications weren't seen firing.** The reminder plan is unit-tested, but granting notification permission needs a tap in the simulator, and the simulator tap tool also needs the Xcode setup above. The scheduling code (`NotificationScheduler`) is untested on a device.
+- **Notifications weren't seen firing.** The reminder plan (what fires when) is unit-tested, but granting permission needs a tap. The app schedules after permission is granted, whenever data changes, and each time it comes to the foreground; that code (`NotificationScheduler`) hasn't run with permission granted.
 - **No UI tests, and no tapping through the setup flow**: screens were checked by launching into each state (`-demo`, `-tab`, `-rule`, and a made-up profile file), not by tapping.
 - CI and Dependabot files are written but have never run (no GitHub repo yet). CI runs `swift test` on a macOS runner, an XcodeGen build, SwiftLint and the Spanish check.
 - No app icon yet; the "Check it with AI" section needs the repo to be public and listed in `projects.js`.
@@ -41,7 +50,7 @@ Every rule in `GreenCardCore/Sources/GreenCardCore/Resources/rules.json` (Englis
 
 1. **Early filing math**: earliest N-400 = anniversary − 90 days, and February 29 resident-since dates rolled to March 1 (USCIS's calculator may say February 28).
 2. **After a 1-year absence**: whether 90-day early filing can be applied on top of "4 years and 1 day after returning" (the app doesn't), and whether the app should show 4y1d or 4y6m as the headline date (it shows 4y1d with a warning, and 4y6m beside it).
-3. **Day counting**: departure and return days counted as days in the US for *all* thresholds (USCIS says this for physical presence); 181+ days = "more than 6 months" and "in excess of 180 days"; 365+ days = "1 year or more."
+3. **Day counting**: physical presence counts departure and return days as days in the US (USCIS). The travel thresholds instead use elapsed days and resolve a day early: more than 180 days from departure to return = "in excess of 180 days" and "more than 6 months"; returning on or after the departure anniversary = "1 year or more" (so return-by dates are departure + 180 days and anniversary − 1 day). Confirm how CBP and USCIS actually count each threshold, and whether "more than 6 months" should be calendar months.
 4. **Physical presence look-back** when filing early: counted over the N years before the filing date, only from the resident-since date.
 5. **3-year path**: marriage and spouse's citizenship must each total 3 years on the filing day; what to show after a separation, a spouse's naturalization mid-way, or a divorce.
 6. **State residence for early filers**: the app warns rather than moving the date, relying on "the three-month period immediately preceding the examination."

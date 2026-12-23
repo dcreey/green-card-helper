@@ -63,7 +63,7 @@ enum ReminderPlanner {
                 add(.trip170, t.departed.adding(days: 170), about: by180)
                 add(.trip335, t.departed.adding(days: 335), about: by1y)
                 add(.trip355, t.departed.adding(days: 355), about: by1y)
-            } else if t.isPlanned(today: today), Absence.level(daysAbroad: t.daysAbroad(today: today)) >= .overSixMonths {
+            } else if t.isPlanned(today: today), Absence.level(t, today: today) >= .overSixMonths {
                 add(.reentryPermit, t.departed.adding(days: -90), about: t.departed)
             }
         }

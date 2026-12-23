@@ -80,19 +80,27 @@ final class TripTests: XCTestCase {
         XCTAssertEqual(Trip(departed: d("2026-01-01"), returned: d("2026-01-05")).abroadRange(today: today), d("2026-01-02")...d("2026-01-04"))
     }
 
-    func testAbsenceThresholds180AndOneYear() {
-        XCTAssertEqual(Absence.level(daysAbroad: 180), .none)
-        XCTAssertEqual(Absence.level(daysAbroad: 181), .overSixMonths)
-        XCTAssertEqual(Absence.level(daysAbroad: 364), .overSixMonths)
-        XCTAssertEqual(Absence.level(daysAbroad: 365), .oneYearOrMore)
-        // Leaving Jan 1 and returning by the 180-day "return by" date leaves exactly 180 days abroad.
+    func testAbsenceThresholdsUseElapsedDays() {
         let dep = d("2026-01-01")
-        XCTAssertEqual(Trip(departed: dep, returned: Absence.returnBy180(departed: dep)).daysAbroad(today: today), 180)
-        XCTAssertEqual(Trip(departed: dep, returned: Absence.returnBy180(departed: dep).adding(days: 1)).daysAbroad(today: today), 181)
-        XCTAssertEqual(Trip(departed: dep, returned: Absence.returnByOneYear(departed: dep)).daysAbroad(today: today), 364)
-        XCTAssertEqual(Absence.returnByOneYear(departed: dep), d("2027-01-01"))
-        // In a leap year the one-year return date is a day before the anniversary (conservative).
+        func level(_ ret: CivilDate?) -> Absence.Level { Absence.level(Trip(departed: dep, returned: ret), today: today) }
+        // 180 elapsed days (179 days abroad by the USCIS count) is fine; 181 elapsed is "in excess of 180 days".
+        XCTAssertEqual(level(dep.adding(days: 180)), .none)
+        XCTAssertEqual(level(dep.adding(days: 181)), .overSixMonths)
+        XCTAssertEqual(Absence.returnBy180(departed: dep), d("2026-06-30"))
+        XCTAssertEqual(level(Absence.returnBy180(departed: dep)), .none)
+        // Returning the day before the anniversary is less than a year; on the anniversary it is a year.
+        XCTAssertEqual(level(d("2026-12-31")), .overSixMonths)
+        XCTAssertEqual(level(d("2027-01-01")), .oneYearOrMore)
+        XCTAssertEqual(Absence.returnByOneYear(departed: dep), d("2026-12-31"))
+        // Leap years: a trip from Jan 1, 2024 is a year on Jan 1, 2025 (366 elapsed days).
         XCTAssertEqual(Absence.returnByOneYear(departed: d("2024-01-01")), d("2024-12-31"))
+        // Feb 29 departure: the anniversary is March 1, so return by Feb 28.
+        XCTAssertEqual(Absence.returnByOneYear(departed: d("2024-02-29")), d("2025-02-28"))
+        // Ongoing trips are measured to today.
+        XCTAssertEqual(Absence.level(Trip(departed: d("2026-06-25"), returned: nil), today: today), .none)          // 180 elapsed
+        XCTAssertEqual(Absence.level(Trip(departed: d("2026-06-24"), returned: nil), today: today), .overSixMonths) // 181 elapsed
+        XCTAssertEqual(Absence.level(Trip(departed: d("2025-12-22"), returned: nil), today: today), .oneYearOrMore)
+        XCTAssertEqual(Absence.level(Trip(departed: d("2025-12-23"), returned: nil), today: today), .overSixMonths)
     }
 
     func testCounterMergesOverlapsAndClipsWindows() {

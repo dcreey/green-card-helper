@@ -1,28 +1,31 @@
 import Foundation
 
-/// Thresholds used across the app, in days spent abroad (departure and return days count as days in the US).
-/// Day counts, not calendar months, so a leap year can only make a warning come a day *earlier*. See DECISIONS.md.
+/// How long a trip is, for the border and continuous-residence thresholds.
+///
+/// These use **elapsed days** (return date minus departure date), not the USCIS physical-presence count (which treats
+/// the departure and return days as days in the US). Elapsed days are one more than days abroad, so every warning and
+/// "return by" date comes a day *earlier*: the safe direction while a lawyer confirms how each threshold is counted.
+/// Physical presence and its 913/548-day totals keep the USCIS count (`Trip.daysAbroad`). See DECISIONS.md.
 enum Absence {
-    /// INA 101(a)(13)(C)(ii): absent "in excess of 180 days" means you are treated as seeking admission on return.
-    /// Also used for "more than 6 months" (INA 316(b)), which is at least 181 days.
-    static let overSixMonths = 181
-    /// "1 year or more" (INA 316(b); 8 CFR 211.1(a)(2): the card is an entry document only after an absence of less than 1 year).
-    static let oneYear = 365
-
     enum Level: Int, Comparable {
         case none, overSixMonths, oneYearOrMore
         static func < (a: Level, b: Level) -> Bool { a.rawValue < b.rawValue }
     }
 
-    static func level(daysAbroad: Int) -> Level {
-        if daysAbroad >= oneYear { return .oneYearOrMore }
-        if daysAbroad >= overSixMonths { return .overSixMonths }
+    /// - "1 year or more": the return date is on or after the 1-year anniversary of departure (8 CFR 211.1(a)(2) allows
+    ///   the card only after an absence of *less than* 1 year; INA 316(b)).
+    /// - "Over 180 days / more than 6 months": more than 180 elapsed days (INA 101(a)(13)(C)(ii): "in excess of 180 days";
+    ///   6 calendar months is always at least 181 days, so this warns no later than the 6-month presumption).
+    static func level(_ trip: Trip, today: CivilDate) -> Level {
+        let end = trip.returned ?? today
+        if end >= trip.departed.adding(years: 1) { return .oneYearOrMore }
+        if trip.departed.days(to: end) > 180 { return .overSixMonths }
         return .none
     }
 
     /// The last day you can come back and stay under each threshold.
-    static func returnBy180(departed: CivilDate) -> CivilDate { departed.adding(days: overSixMonths) }
-    static func returnByOneYear(departed: CivilDate) -> CivilDate { departed.adding(days: oneYear) }
+    static func returnBy180(departed: CivilDate) -> CivilDate { departed.adding(days: 180) }
+    static func returnByOneYear(departed: CivilDate) -> CivilDate { departed.adding(years: 1).adding(days: -1) }
 }
 
 /// Counts days abroad over any range of dates, merging overlapping trips so no day is counted twice.
@@ -119,7 +122,7 @@ enum NaturalizationCalculator {
     /// 1. Anniversary = resident since + N years; early filing = anniversary − 90 days (Policy Manual Vol. 12, Part D, Ch. 6:
     ///    a June 10, 2010 anniversary gives March 12, 2010).
     /// 2. 3-year path: also 3 full years of marriage and of the spouse's citizenship by the filing date (Vol. 12, Part G, Ch. 3).
-    /// 3. A trip of 1 year or more: no earlier than return + 4 years and 1 day (2 years and 1 day on the 3-year path);
+    /// 3. A trip of 1 year or more (return on or after the departure anniversary): no earlier than return + 4 years and 1 day (2 years and 1 day on the 3-year path);
     ///    the 90-day early filing is **not** applied to this date (no source says it is).
     /// 4. Physical presence: days in the US in the N years before filing, counted only from the resident-since date,
     ///    must reach 913 (548). If not, the date moves later until they do (assuming no trips beyond those entered).
@@ -145,9 +148,8 @@ enum NaturalizationCalculator {
         var withoutPresumption: CivilDate?
         var abroadNow = false
         for t in trips {
-            let days = t.daysAbroad(today: today)
             if t.returned == nil && t.departed <= today { abroadNow = true }
-            guard Absence.level(daysAbroad: days) == .oneYearOrMore else { continue }
+            guard Absence.level(t, today: today) == .oneYearOrMore else { continue }
             let back = t.returned ?? today.adding(days: 1)
             let a = path.afterLongAbsenceWithPresumption, s = path.afterLongAbsenceSafe
             let afterBreak = back.adding(years: a.years).adding(months: a.months).adding(days: a.days)
@@ -179,7 +181,7 @@ enum NaturalizationCalculator {
         for t in trips.sorted(by: { $0.departed < $1.departed }) {
             guard let r = t.abroadRange(today: today), r.upperBound >= windowStart, r.lowerBound < earliest else { continue }
             let days = t.daysAbroad(today: today)
-            switch Absence.level(daysAbroad: days) {
+            switch Absence.level(t, today: today) {
             case .oneYearOrMore: warnings.append(.brokenResidence(daysAbroad: days, departed: t.departed))
             case .overSixMonths: warnings.append(.presumedBreak(daysAbroad: days, departed: t.departed))
             case .none: break

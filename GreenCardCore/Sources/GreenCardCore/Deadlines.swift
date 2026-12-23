@@ -108,7 +108,7 @@ enum DeadlineCalculator {
             if t.returned == nil && t.departed <= today {
                 out.append(Deadline(kind: .tripReturn180, opens: Absence.returnBy180(departed: t.departed), due: nil, ruleID: "travel-180-days"))
                 out.append(Deadline(kind: .tripReturnOneYear, opens: Absence.returnByOneYear(departed: t.departed), due: nil, ruleID: "travel-one-year"))
-            } else if t.isPlanned(today: today), Absence.level(daysAbroad: t.daysAbroad(today: today)) >= .overSixMonths {
+            } else if t.isPlanned(today: today), Absence.level(t, today: today) >= .overSixMonths {
                 out.append(Deadline(kind: .reentryPermit, opens: t.departed.adding(days: -90), due: t.departed.adding(days: -1), ruleID: "reentry-permit"))
             }
         }

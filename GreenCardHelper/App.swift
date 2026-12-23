@@ -3,10 +3,15 @@ import SwiftUI
 @main
 struct GreenCardHelperApp: App {
     @StateObject private var store = Store()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RootView().environmentObject(store)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Refresh reminders each time the app opens: dates like "next April 1" and the 40-reminder window move on.
+            if phase == .active && !store.isDemo { NotificationScheduler.reschedule(for: store.profile) }
         }
     }
 }

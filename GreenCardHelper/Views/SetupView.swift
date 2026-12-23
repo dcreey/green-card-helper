@@ -77,7 +77,7 @@ struct SetupView: View {
                 Button(existing == nil ? "Start" : "Save") {
                     if p.marriedToCitizen && p.marriedSince == nil { p.marriedSince = p.residentSince }
                     store.profile = p
-                    NotificationScheduler.requestPermission()
+                    NotificationScheduler.requestPermission(thenScheduleFor: store.profile)
                     if existing != nil { dismiss() }
                 }
                 .disabled(!datesValid)

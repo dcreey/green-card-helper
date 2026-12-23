@@ -3,8 +3,12 @@ import UserNotifications
 
 /// Turns the reminder plan into local notifications. Local only: nothing leaves the phone, no push server.
 enum NotificationScheduler {
-    static func requestPermission() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+    /// Asks once for permission, then schedules: reminders added before the user taps Allow may be dropped.
+    static func requestPermission(thenScheduleFor profile: Profile?) {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+            guard granted else { return }
+            DispatchQueue.main.async { reschedule(for: profile) }
+        }
     }
 
     static func reschedule(for profile: Profile?) {
