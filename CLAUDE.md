@@ -9,6 +9,7 @@ iPhone app (SwiftUI, iOS 17+) that reminds green card holders of their deadlines
 - Dates are `CivilDate` (no time zone). Never do date math on `Date` in the local time zone.
 - Never add networking, analytics or third-party SDKs. Demo data (`-demo` launch argument) is never saved.
 - Use only made-up data in tests and screenshots.
+- TestFlight: `tools/release_testflight.sh` (README, "TestFlight"). Raise `CURRENT_PROJECT_VERSION` in `project.yml` before each upload. Key and issuer IDs come from `ASC_KEY_ID` / `ASC_ISSUER_ID`; never commit them or the key. Upload only when the owner says so. Keep `GreenCardHelper/Resources/PrivacyInfo.xcprivacy` true to what the app does (no tracking, no data collected).
 
 <!-- lab-rules:start -->
 ## Useful AI Lab rules

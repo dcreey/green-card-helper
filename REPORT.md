@@ -67,7 +67,7 @@ Every rule in `GreenCardCore/Sources/GreenCardCore/Resources/rules.json` (Englis
 
 1. Run Xcode's first-launch setup on this Mac; then add a UI test for setup → Today, and check notifications fire on a device.
 2. Find an immigration lawyer or legal aid group to review the rules (the project page already asks for this); record reviewer and date per rule.
-3. App icon, then a TestFlight build.
+3. ~~App icon~~ (done 2026-12-23), then a TestFlight build: `tools/release_testflight.sh` archives and exports a signed build; the App Store Connect app record must be created by hand first.
 4. Publish the repo, add it to `projects.js` `links`, and let CI and the Security workflow run.
 5. Export/import of trips (CSV) so people can move phones without an account; an N-400 travel-history export.
 6. More languages (Chinese, Tagalog, Vietnamese, Portuguese, Arabic are common among new LPRs), and VoiceOver and Dynamic Type checks.

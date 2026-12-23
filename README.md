@@ -30,6 +30,16 @@ swift test --package-path GreenCardCore            # unit tests for every rule a
 python3 tools/es_strings.py                        # after changing UI text: regenerate the Spanish strings
 ```
 
+## TestFlight
+
+`tools/release_testflight.sh` archives, signs and uploads one build. It runs only from a clean working tree on `main` with `main` pushed, and runs the unit tests first. Raise `CURRENT_PROJECT_VERSION` in `project.yml` and commit before each upload (Apple rejects a repeated build number). It needs the lab's App Store Connect API key in `~/.appstoreconnect/private_keys/AuthKey_<key id>.p8` and the key and issuer IDs in the environment (never in the repo):
+
+```sh
+ASC_KEY_ID=... ASC_ISSUER_ID=... tools/release_testflight.sh            # NO_UPLOAD=1 stops after exporting the signed build
+```
+
+The app icon is drawn by `swift tools/make_icon.swift GreenCardHelper/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png`.
+
 Launch arguments for trying it: `-demo` shows made-up sample data (never saved), `-tab N` opens a tab, `-rule <id>` opens a rule.
 
 Layout: `GreenCardCore/` holds the rules (`Sources/GreenCardCore/Resources/rules.json`) and all date math, with tests; `GreenCardHelper/` is the SwiftUI app. Research, sources and decisions are in [RESEARCH.md](RESEARCH.md), [SOURCES.md](SOURCES.md) and [DECISIONS.md](DECISIONS.md).
