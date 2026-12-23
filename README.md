@@ -1,6 +1,6 @@
-# Green Card Helper
+# Green Card Reminders
 
-Reminders and plain-language help for green card holders, so they stay on the right side of the rules. A free iPhone app, in English and Spanish, that runs entirely on the phone: no account, no server, nothing sent anywhere.
+Reminders and plain-language help for green card holders, so they stay on the right side of the rules. A free iPhone app, in English and Spanish, that runs entirely on the phone: no account, no server, nothing sent anywhere. (On the App Store it is "Green Card Reminders"; the repo and bundle ID keep the original name, GreenCardHelper.)
 
 Project page: https://usefulailab.org/projects/green-card-helper
 

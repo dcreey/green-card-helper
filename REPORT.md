@@ -1,4 +1,4 @@
-# Report: Green Card Helper proof of concept (2026-12-22)
+# Report: Green Card Reminders proof of concept (2026-12-22)
 
 ## Summary
 

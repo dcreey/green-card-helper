@@ -34,7 +34,7 @@ struct TodayView: View {
                     }
                 }
             }
-            .navigationTitle("Green Card Helper")
+            .navigationTitle("Green Card Reminders")
             .sheet(isPresented: $showMove) { MovedSheet() }
         }
     }

@@ -1,4 +1,4 @@
-# Green Card Helper
+# Green Card Reminders
 
 iPhone app (SwiftUI, iOS 17+) that reminds green card holders of their deadlines and explains the rules in plain English and Spanish. On-device only: no account, no network code, no server.
 

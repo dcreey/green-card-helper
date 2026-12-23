@@ -19,7 +19,7 @@ struct SetupView: View {
         Form {
             if existing == nil {
                 Section {
-                    Text("Green Card Helper reminds you of the rules for green card holders and explains them in plain words. Everything you enter stays on this phone: no account, nothing sent anywhere.")
+                    Text("Green Card Reminders reminds you of the rules for green card holders and explains them in plain words. Everything you enter stays on this phone: no account, nothing sent anywhere.")
                     DisclaimerBanner()
                 }
             }
