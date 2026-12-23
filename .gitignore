@@ -1,0 +1,12 @@
+*.xcodeproj
+build/
+DerivedData/
+xcuserdata/
+*.log
+.DS_Store
+
+# Secrets never go in the repo (lab rule 6)
+.env
+.env.*
+.build/
+.swiftpm/

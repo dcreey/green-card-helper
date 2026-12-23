@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "lastChecked": "2026-12-22",
+  "rules": [
+    {
+      "id": "address-change",
+      "citation": "INA 265(a), 8 U.S.C. 1305(a); penalty: 8 U.S.C. 1306(b)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: How to Change Your Address (AR-11)", "url": "https://www.uscis.gov/ar-11", "verified": true },
+        { "title": "8 U.S.C. 1305 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1305", "verified": true },
+        { "title": "8 U.S.C. 1306 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1306", "verified": true }
+      ],
+      "en": {
+        "title": "Report a new address within 10 days",
+        "summary": "Every time you move, tell USCIS your new address within 10 days.",
+        "body": "Federal law requires noncitizens, including green card holders, to report each change of address within 10 days of moving. The easiest way is the change-of-address tool in a free USCIS online account, which also updates any case you have pending. You can also mail Form AR-11, but that does not update pending cases by itself. Not reporting is a misdemeanor (a fine of up to $200 or up to 30 days in jail) and can be a ground for removal unless the failure was reasonably excusable or not willful. Telling the Post Office is not enough."
+      },
+      "es": {
+        "title": "Informe su nueva dirección en 10 días",
+        "summary": "Cada vez que se mude, informe a USCIS su nueva dirección en un plazo de 10 días.",
+        "body": "La ley federal exige que los no ciudadanos, incluidos los residentes permanentes, informen cada cambio de dirección dentro de los 10 días siguientes a la mudanza. La forma más fácil es la herramienta de cambio de dirección en una cuenta en línea gratuita de USCIS, que también actualiza cualquier caso pendiente. También puede enviar por correo el Formulario AR-11, pero eso por sí solo no actualiza los casos pendientes. No informar es un delito menor (multa de hasta $200 o hasta 30 días de cárcel) y puede ser causa de deportación, salvo que la falta haya sido razonablemente excusable o no intencional. Avisar al Servicio Postal no es suficiente."
+      }
+    },
+    {
+      "id": "card-renewal",
+      "citation": "8 CFR 264.5(b)(2); Form I-90",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: Form I-90", "url": "https://www.uscis.gov/i-90", "verified": true },
+        { "title": "USCIS: Replace Your Green Card", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/replace-your-green-card", "verified": true },
+        { "title": "8 CFR 264.5 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/264.5", "verified": true }
+      ],
+      "en": {
+        "title": "Renew a 10-year card in its last 6 months",
+        "summary": "File Form I-90 when your 10-year card will expire within 6 months, or has expired.",
+        "body": "Your permanent residence does not end when the card expires, but you need a valid card to prove your status, to work and to travel. You must replace the card when it will expire within the next six months (or if it already has). File Form I-90 online or by mail. The receipt notice, together with your expired card, serves as proof of status for 36 months from the card's expiration date. Do not use Form I-90 for a 2-year conditional card: those holders file Form I-751 or I-829 instead."
+      },
+      "es": {
+        "title": "Renueve la tarjeta de 10 años en sus últimos 6 meses",
+        "summary": "Presente el Formulario I-90 cuando su tarjeta de 10 años vaya a vencer en menos de 6 meses o ya haya vencido.",
+        "body": "Su residencia permanente no termina cuando vence la tarjeta, pero necesita una tarjeta vigente para demostrar su estatus, trabajar y viajar. Debe reemplazar la tarjeta cuando vaya a vencer en los próximos seis meses (o si ya venció). Presente el Formulario I-90 en línea o por correo. El aviso de recibo, junto con su tarjeta vencida, sirve como prueba de estatus durante 36 meses a partir de la fecha de vencimiento de la tarjeta. No use el Formulario I-90 para una tarjeta condicional de 2 años: en ese caso se presenta el Formulario I-751 o I-829."
+      }
+    },
+    {
+      "id": "carry-card",
+      "citation": "INA 264(e), 8 U.S.C. 1304(e)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "8 U.S.C. 1304 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1304", "verified": true },
+        { "title": "USCIS: Form I-90", "url": "https://www.uscis.gov/i-90", "verified": true }
+      ],
+      "en": {
+        "title": "Carry your card if you are 18 or older",
+        "summary": "Adults must carry proof of permanent residence at all times.",
+        "body": "If you are 18 or older, the law requires you to carry your green card (or other proof of status, such as an I-90 or I-751 receipt with your expired card) with you at all times. Not carrying it is a misdemeanor punishable by a fine of up to $100, up to 30 days in jail, or both. USCIS says you must have a valid, unexpired card or equivalent documentation with you."
+      },
+      "es": {
+        "title": "Lleve su tarjeta si tiene 18 años o más",
+        "summary": "Los adultos deben llevar consigo en todo momento la prueba de residencia permanente.",
+        "body": "Si tiene 18 años o más, la ley le exige llevar su tarjeta verde (u otra prueba de estatus, como el recibo del I-90 o del I-751 junto con su tarjeta vencida) en todo momento. No llevarla es un delito menor que se castiga con una multa de hasta $100, hasta 30 días de cárcel, o ambas. USCIS indica que debe tener consigo una tarjeta vigente o documentación equivalente."
+      }
+    },
+    {
+      "id": "remove-conditions-marriage",
+      "citation": "INA 216(d)(2); 8 CFR 216.4(a)(1) and (a)(6); Form I-751",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: Form I-751", "url": "https://www.uscis.gov/i-751", "verified": true },
+        { "title": "USCIS: Removing Conditions on Permanent Residence Based on Marriage", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/conditional-permanent-residence/removing-conditions-on-permanent-residence-based-on-marriage", "verified": true },
+        { "title": "8 CFR 216.4 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/216.4", "verified": true }
+      ],
+      "en": {
+        "title": "2-year card from marriage: file I-751 in the last 90 days",
+        "summary": "File Form I-751 together with your spouse during the 90 days before your 2-year card expires.",
+        "body": "A 2-year (conditional) green card based on marriage cannot be renewed. Instead, you and your spouse file Form I-751 together during the 90-day period immediately before the card expires. If you file too early, USCIS may reject it. If you don't file in time, your status ends automatically and USCIS can start removal proceedings; a late petition is accepted only with a written explanation that shows good cause. A properly filed I-751 extends your status for 48 months past the card's expiration; keep the receipt notice with your card. If you are divorced, widowed, or filing without your spouse for another reason (a waiver), you can file at any time before the card expires. The time on a conditional card counts toward citizenship."
+      },
+      "es": {
+        "title": "Tarjeta de 2 años por matrimonio: presente el I-751 en los últimos 90 días",
+        "summary": "Presente el Formulario I-751 junto con su cónyuge durante los 90 días antes de que venza su tarjeta de 2 años.",
+        "body": "Una tarjeta verde de 2 años (condicional) basada en matrimonio no se renueva. En su lugar, usted y su cónyuge presentan juntos el Formulario I-751 durante el período de 90 días inmediatamente anterior al vencimiento de la tarjeta. Si lo presenta demasiado pronto, USCIS puede rechazarlo. Si no lo presenta a tiempo, su estatus termina automáticamente y USCIS puede iniciar un proceso de deportación; una petición tardía solo se acepta con una explicación por escrito que demuestre causa justificada. Un I-751 presentado correctamente extiende su estatus por 48 meses después del vencimiento de la tarjeta; guarde el aviso de recibo con su tarjeta. Si está divorciado, es viudo o presenta sin su cónyuge por otro motivo (una exención), puede presentarlo en cualquier momento antes de que venza la tarjeta. El tiempo con tarjeta condicional cuenta para la ciudadanía."
+      }
+    },
+    {
+      "id": "remove-conditions-investor",
+      "citation": "INA 216A; 8 CFR 216.6; Form I-829",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: Form I-829", "url": "https://www.uscis.gov/i-829", "verified": true },
+        { "title": "USCIS: Remove Conditions on Permanent Residence for Entrepreneurs (Investors)", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/conditional-permanent-residence/remove-conditions-on-permanent-residence-for-entrepreneurs-investors", "verified": false }
+      ],
+      "en": {
+        "title": "2-year card from investment: file I-829 in the last 90 days",
+        "summary": "Investors (EB-5) file Form I-829 during the 90 days before the 2-year card expires.",
+        "body": "If your 2-year conditional card came from an investment (EB-5), you file Form I-829 during the 90-day period immediately before the card expires. Filing earlier may lead to rejection. If you don't file in time, USCIS terminates your conditional status; a late filing needs a written explanation showing good cause and extenuating circumstances. Investor cases are complex: talk to a lawyer."
+      },
+      "es": {
+        "title": "Tarjeta de 2 años por inversión: presente el I-829 en los últimos 90 días",
+        "summary": "Los inversionistas (EB-5) presentan el Formulario I-829 durante los 90 días antes de que venza la tarjeta de 2 años.",
+        "body": "Si su tarjeta condicional de 2 años proviene de una inversión (EB-5), presente el Formulario I-829 durante el período de 90 días inmediatamente anterior al vencimiento de la tarjeta. Presentarlo antes puede causar un rechazo. Si no lo presenta a tiempo, USCIS termina su estatus condicional; una presentación tardía requiere una explicación por escrito que demuestre causa justificada y circunstancias atenuantes. Los casos de inversionistas son complejos: hable con un abogado."
+      }
+    },
+    {
+      "id": "age-14",
+      "citation": "8 CFR 264.5(b)(8)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "8 CFR 264.5 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/264.5", "verified": true },
+        { "title": "USCIS: Form I-90", "url": "https://www.uscis.gov/i-90", "verified": true }
+      ],
+      "en": {
+        "title": "Children need a new card at 14",
+        "summary": "A child's card must be replaced at age 14, unless it expires before age 16.",
+        "body": "A green card holder who turns 14 must get a new card (Form I-90), unless the current card will expire before the 16th birthday. Check the Form I-90 instructions for how soon after the birthday to file."
+      },
+      "es": {
+        "title": "Los niños necesitan una nueva tarjeta a los 14 años",
+        "summary": "La tarjeta de un menor debe reemplazarse a los 14 años, salvo que venza antes de los 16.",
+        "body": "Un residente permanente que cumple 14 años debe obtener una nueva tarjeta (Formulario I-90), salvo que la tarjeta actual venza antes de que cumpla 16 años. Consulte las instrucciones del Formulario I-90 para saber con cuánta anticipación presentarlo después del cumpleaños."
+      }
+    },
+    {
+      "id": "travel-180-days",
+      "citation": "INA 101(a)(13)(C)(ii), 8 U.S.C. 1101(a)(13)(C)(ii)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "8 U.S.C. 1101 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1101", "verified": true },
+        { "title": "USCIS: International Travel as a Permanent Resident", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/international-travel-as-a-permanent-resident", "verified": true }
+      ],
+      "en": {
+        "title": "Trips over 180 days: you are treated as seeking admission",
+        "summary": "After more than 180 days away, border officers can examine you as if you were entering for the first time.",
+        "body": "A returning green card holder is normally not treated as 'seeking admission'. That changes if you have been outside the US for a continuous period of more than 180 days: officers can then question whether you are admissible, as they would a new arrival. A trip of more than 6 months also creates a presumption that you broke 'continuous residence' for citizenship (see that rule). Even shorter trips can raise questions about whether you abandoned your residence if your life seems to be elsewhere: keep US ties such as a home, a job, bank accounts and filing US taxes as a resident. This app counts the day you leave and the day you come back as days in the US."
+      },
+      "es": {
+        "title": "Viajes de más de 180 días: se le trata como si solicitara admisión",
+        "summary": "Después de más de 180 días fuera, los oficiales de frontera pueden examinarlo como si entrara por primera vez.",
+        "body": "Normalmente, un residente permanente que regresa no se considera alguien que 'solicita admisión'. Eso cambia si ha estado fuera de EE. UU. por un período continuo de más de 180 días: los oficiales pueden entonces evaluar si usted es admisible, como harían con un recién llegado. Un viaje de más de 6 meses también crea la presunción de que interrumpió la 'residencia continua' para la ciudadanía (vea esa regla). Incluso viajes más cortos pueden generar dudas sobre si abandonó su residencia si su vida parece estar en otro lugar: mantenga vínculos en EE. UU. como una vivienda, un empleo, cuentas bancarias y la declaración de impuestos como residente. Esta app cuenta el día en que sale y el día en que regresa como días en EE. UU."
+      }
+    },
+    {
+      "id": "travel-one-year",
+      "citation": "8 CFR 211.1(a)(2); INA 101(a)(27)(A)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "8 CFR 211.1 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/211.1", "verified": true },
+        { "title": "USCIS: International Travel as a Permanent Resident", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/international-travel-as-a-permanent-resident", "verified": true },
+        { "title": "State Department: Returning Resident (SB-1) Visas", "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/returning-resident-visas.html", "verified": false }
+      ],
+      "en": {
+        "title": "Trips of a year or more: the card no longer gets you back in",
+        "summary": "After a year away without a reentry permit, your green card is no longer a valid entry document.",
+        "body": "Your green card works as an entry document after a temporary absence of less than 1 year. After a year or more away, you need a reentry permit (get it before you leave), or you may have to apply abroad for a returning resident (SB-1) visa, which requires showing the long stay was beyond your control. A year or more abroad also breaks continuous residence for citizenship. If you may be away that long, talk to a lawyer before you go."
+      },
+      "es": {
+        "title": "Viajes de un año o más: la tarjeta ya no le permite regresar",
+        "summary": "Después de un año fuera sin permiso de reingreso, su tarjeta verde ya no es un documento de entrada válido.",
+        "body": "Su tarjeta verde sirve como documento de entrada después de una ausencia temporal de menos de 1 año. Después de un año o más fuera, necesita un permiso de reingreso (obténgalo antes de salir), o tal vez deba solicitar en el extranjero una visa de residente que regresa (SB-1), para la cual debe demostrar que la larga estadía estuvo fuera de su control. Un año o más en el extranjero también interrumpe la residencia continua para la ciudadanía. Si podría estar fuera tanto tiempo, hable con un abogado antes de viajar."
+      }
+    },
+    {
+      "id": "reentry-permit",
+      "citation": "INA 223; 8 CFR 223.2, 223.3(a)(1); Form I-131",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: Form I-131", "url": "https://www.uscis.gov/i-131", "verified": true },
+        { "title": "USCIS: Form I-131 instructions (PDF)", "url": "https://www.uscis.gov/sites/default/files/document/forms/i-131instr.pdf", "verified": false },
+        { "title": "8 CFR 223.3 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/223.3", "verified": true }
+      ],
+      "en": {
+        "title": "Get a reentry permit before a long trip",
+        "summary": "Planning to be away close to a year or more? Apply for a reentry permit while you are still in the US.",
+        "body": "A reentry permit (Form I-131) lets you return after up to 2 years abroad without a returning resident visa. You must be physically in the US when you file, and you must attend the biometrics (fingerprint) appointment before you leave, so apply well ahead of your trip. It cannot be renewed from abroad. A permit helps show you did not mean to abandon your residence, but it does not guarantee entry and it does not protect continuous residence for citizenship (for that, see Form N-470)."
+      },
+      "es": {
+        "title": "Obtenga un permiso de reingreso antes de un viaje largo",
+        "summary": "¿Piensa estar fuera cerca de un año o más? Solicite un permiso de reingreso mientras aún esté en EE. UU.",
+        "body": "Un permiso de reingreso (Formulario I-131) le permite regresar después de hasta 2 años en el extranjero sin una visa de residente que regresa. Debe estar físicamente en EE. UU. al presentarlo y debe asistir a la cita de datos biométricos (huellas) antes de salir, así que solicítelo con suficiente anticipación. No se puede renovar desde el extranjero. Un permiso ayuda a demostrar que no tenía intención de abandonar su residencia, pero no garantiza la entrada ni protege la residencia continua para la ciudadanía (para eso, vea el Formulario N-470)."
+      }
+    },
+    {
+      "id": "continuous-residence",
+      "citation": "INA 316(b), 8 U.S.C. 1427(b); 8 CFR 316.5(c)(1)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 3: Continuous Residence", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-3", "verified": true },
+        { "title": "8 CFR 316.5 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/316.5", "verified": true },
+        { "title": "8 U.S.C. 1427 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1427", "verified": true }
+      ],
+      "en": {
+        "title": "Long trips can reset the citizenship clock",
+        "summary": "A trip of more than 6 months is presumed to break continuous residence; a trip of a year or more breaks it.",
+        "body": "To become a citizen you need 'continuous residence' for 5 years (3 if married to a citizen). An absence of more than 6 months but less than a year is presumed to break it; you can rebut that with evidence, for example that you kept your US job, your immediate family stayed in the US, or you kept your US home. An absence of a year or more breaks it, unless Form N-470 applies. After such a break, USCIS says a 5-year applicant may apply 4 years and 6 months after returning, or 4 years and 1 day after returning if they can overcome the presumption of a break (2 years 6 months, or 2 years and 1 day, on the 3-year path)."
+      },
+      "es": {
+        "title": "Los viajes largos pueden reiniciar el plazo para la ciudadanía",
+        "summary": "Un viaje de más de 6 meses se presume que interrumpe la residencia continua; un viaje de un año o más la interrumpe.",
+        "body": "Para hacerse ciudadano necesita 'residencia continua' durante 5 años (3 si está casado con un ciudadano). Una ausencia de más de 6 meses pero menos de un año se presume que la interrumpe; puede refutarlo con pruebas, por ejemplo, que mantuvo su empleo en EE. UU., que su familia inmediata se quedó en EE. UU. o que conservó su vivienda en EE. UU. Una ausencia de un año o más la interrumpe, salvo que aplique el Formulario N-470. Después de esa interrupción, USCIS indica que un solicitante de 5 años puede presentar la solicitud 4 años y 6 meses después de regresar, o 4 años y 1 día después si puede refutar la presunción de interrupción (2 años y 6 meses, o 2 años y 1 día, en la vía de 3 años)."
+      }
+    },
+    {
+      "id": "physical-presence",
+      "citation": "INA 316(a), 8 U.S.C. 1427(a); INA 319(a)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 4: Physical Presence", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-4", "verified": true },
+        { "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 3", "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-3", "verified": true }
+      ],
+      "en": {
+        "title": "Be in the US at least half the time",
+        "summary": "913 days in the US in the 5 years before you file (548 days in 3 years if married to a citizen).",
+        "body": "Separately from continuous residence, you must have been physically in the US for at least half of the period: at least 913 days (30 months) of the 5 years before filing, or 548 days (18 months) of the 3 years before filing on the marriage path. USCIS counts the day you leave and the day you return as days in the US. Many short trips can add up even if none is long."
+      },
+      "es": {
+        "title": "Esté en EE. UU. al menos la mitad del tiempo",
+        "summary": "913 días en EE. UU. en los 5 años antes de presentar (548 días en 3 años si está casado con un ciudadano).",
+        "body": "Además de la residencia continua, debe haber estado físicamente en EE. UU. al menos la mitad del período: al menos 913 días (30 meses) de los 5 años antes de presentar la solicitud, o 548 días (18 meses) de los 3 años antes en la vía por matrimonio. USCIS cuenta el día en que sale y el día en que regresa como días en EE. UU. Muchos viajes cortos pueden sumar aunque ninguno sea largo."
+      }
+    },
+    {
+      "id": "naturalization-5-year",
+      "citation": "INA 316(a), 8 U.S.C. 1427(a); INA 334(a); 8 CFR 334.2(b)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 6: Jurisdiction, Place of Residence, and Early Filing", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6", "verified": true },
+        { "title": "8 CFR 334.2 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/334.2", "verified": true },
+        { "title": "USCIS Early Filing Calculator", "url": "https://www.uscis.gov/early-filing-calculator", "verified": false }
+      ],
+      "en": {
+        "title": "Citizenship after 5 years, and you can file 90 days early",
+        "summary": "Apply for citizenship (Form N-400) up to 90 days before your 5-year green card anniversary.",
+        "body": "Most green card holders can apply to become citizens 5 years after the 'resident since' date on their card. You may file Form N-400 up to 90 days before that anniversary: USCIS's example is that a June 10, 2010 anniversary means you can file from March 12, 2010. Filing more than 90 days early gets the application denied. You still need continuous residence, enough days in the US, 3 months in your state or USCIS district, good moral character, and to pass the English and civics tests. USCIS has its own early filing calculator; check your date with it."
+      },
+      "es": {
+        "title": "Ciudadanía después de 5 años, y puede presentar 90 días antes",
+        "summary": "Solicite la ciudadanía (Formulario N-400) hasta 90 días antes del quinto aniversario de su tarjeta verde.",
+        "body": "La mayoría de los residentes permanentes pueden solicitar la ciudadanía 5 años después de la fecha 'resident since' de su tarjeta. Puede presentar el Formulario N-400 hasta 90 días antes de ese aniversario: el ejemplo de USCIS es que un aniversario del 10 de junio de 2010 permite presentar desde el 12 de marzo de 2010. Si presenta con más de 90 días de anticipación, la solicitud será denegada. Aún necesita residencia continua, suficientes días en EE. UU., 3 meses en su estado o distrito de USCIS, buen carácter moral y aprobar los exámenes de inglés y educación cívica. USCIS tiene su propia calculadora de presentación anticipada; verifique su fecha con ella."
+      }
+    },
+    {
+      "id": "naturalization-3-year",
+      "citation": "INA 319(a), 8 U.S.C. 1430(a); INA 334(a)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 3: Spouses of U.S. Citizens Residing in the United States", "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-3", "verified": true },
+        { "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 1", "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-1", "verified": true }
+      ],
+      "en": {
+        "title": "Married to a citizen: citizenship after 3 years",
+        "summary": "If you have been married to and living with a US citizen for 3 years, you may apply after 3 years as a resident.",
+        "body": "You can apply after 3 years as a permanent resident if, for the 3 years right before you file, you have been married to and living with your spouse, and your spouse has been a US citizen for those 3 years. You may file up to 90 days before your 3-year green card anniversary, but the 3 years of marriage and of your spouse's citizenship must already be complete on the day you file. You need 548 days in the US in those 3 years, and the marriage must still exist until you take the oath. A divorce, legal separation or your spouse's death before the oath ends eligibility on this path (you can still use the 5-year path)."
+      },
+      "es": {
+        "title": "Casado con un ciudadano: ciudadanía después de 3 años",
+        "summary": "Si ha estado casado y viviendo con un ciudadano estadounidense durante 3 años, puede solicitarla después de 3 años como residente.",
+        "body": "Puede solicitarla después de 3 años como residente permanente si, durante los 3 años inmediatamente anteriores a la solicitud, ha estado casado y viviendo con su cónyuge, y su cónyuge ha sido ciudadano estadounidense durante esos 3 años. Puede presentar hasta 90 días antes del tercer aniversario de su tarjeta verde, pero los 3 años de matrimonio y de ciudadanía de su cónyuge deben estar cumplidos el día en que presente. Necesita 548 días en EE. UU. en esos 3 años, y el matrimonio debe seguir vigente hasta que preste juramento. Un divorcio, una separación legal o la muerte de su cónyuge antes del juramento terminan la elegibilidad por esta vía (aún puede usar la vía de 5 años)."
+      }
+    },
+    {
+      "id": "state-residence",
+      "citation": "INA 316(a); 8 CFR 334.2(b); USCIS Policy Manual Vol. 12, Part D, Ch. 6",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 6", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6", "verified": true }
+      ],
+      "en": {
+        "title": "Live in your state for 3 months before filing",
+        "summary": "You file where you live, after at least 3 months in that state or USCIS district.",
+        "body": "You must have lived in the state or USCIS district where you file for at least 3 months before filing. For people who file in the 90-day early window, USCIS says this can be based on the 3 months right before the interview. If you moved recently, check the date with USCIS or a legal helper."
+      },
+      "es": {
+        "title": "Viva en su estado 3 meses antes de presentar",
+        "summary": "Usted presenta donde vive, después de al menos 3 meses en ese estado o distrito de USCIS.",
+        "body": "Debe haber vivido en el estado o distrito de USCIS donde presenta la solicitud al menos 3 meses antes de presentarla. Para quienes presentan en el período anticipado de 90 días, USCIS indica que esto puede basarse en los 3 meses inmediatamente anteriores a la entrevista. Si se mudó hace poco, verifique la fecha con USCIS o con alguien que brinde ayuda legal."
+      }
+    },
+    {
+      "id": "n-470",
+      "citation": "INA 316(b), 317; Form N-470",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: Form N-470", "url": "https://www.uscis.gov/n-470", "verified": true }
+      ],
+      "en": {
+        "title": "Working abroad for a year or more? Ask about Form N-470",
+        "summary": "Some jobs abroad let you keep continuous residence for citizenship if you file Form N-470 in time.",
+        "body": "If you must work abroad for a year or more for the US government, certain American companies or research institutions, certain international organizations, or as certain religious workers, Form N-470 can preserve your continuous residence for citizenship. You generally need at least 1 uninterrupted year in the US first, and you must file before you have been away for a continuous year (religious workers can file before or after). It does not preserve your green card for travel: that is the reentry permit."
+      },
+      "es": {
+        "title": "¿Trabajará en el extranjero un año o más? Pregunte por el Formulario N-470",
+        "summary": "Algunos empleos en el extranjero permiten conservar la residencia continua para la ciudadanía si presenta el Formulario N-470 a tiempo.",
+        "body": "Si debe trabajar en el extranjero un año o más para el gobierno de EE. UU., ciertas empresas o instituciones de investigación estadounidenses, ciertas organizaciones internacionales, o como ciertos trabajadores religiosos, el Formulario N-470 puede conservar su residencia continua para la ciudadanía. Por lo general necesita primero al menos 1 año ininterrumpido en EE. UU., y debe presentarlo antes de haber estado fuera un año continuo (los trabajadores religiosos pueden presentarlo antes o después). No protege su tarjeta verde para viajar: para eso está el permiso de reingreso."
+      }
+    },
+    {
+      "id": "selective-service",
+      "citation": "Military Selective Service Act, 50 U.S.C. 3802; USCIS Policy Manual Vol. 12, Part D, Ch. 7",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "Selective Service System: Immigrants", "url": "https://www.sss.gov/register/immigrants/", "verified": false },
+        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 7: Attachment to the Constitution", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-7", "verified": true }
+      ],
+      "en": {
+        "title": "Men 18 to 25: register with Selective Service",
+        "summary": "Male green card holders must register within 30 days of turning 18, or of arriving if they are 18 to 25.",
+        "body": "Men who live in the US, including green card holders, must register with the Selective Service System within 30 days of their 18th birthday, or within 30 days of arriving if they come to live in the US between 18 and 25. Registration is free and online at sss.gov. You cannot register after turning 26. For citizenship, USCIS can deny an application if failing to register was knowing and willful: under 26, register first; from 26 to 31 you may need to show it was not knowing or willful; over 31 it generally no longer counts against you. USCIS may have already sent your details to Selective Service: check your status at sss.gov."
+      },
+      "es": {
+        "title": "Hombres de 18 a 25 años: inscríbanse en el Servicio Selectivo",
+        "summary": "Los residentes permanentes varones deben inscribirse dentro de los 30 días después de cumplir 18 años, o de llegar si tienen entre 18 y 25.",
+        "body": "Los hombres que viven en EE. UU., incluidos los residentes permanentes, deben inscribirse en el Sistema de Servicio Selectivo dentro de los 30 días después de cumplir 18 años, o dentro de los 30 días después de llegar si vienen a vivir a EE. UU. entre los 18 y los 25 años. La inscripción es gratuita y en línea en sss.gov. No puede inscribirse después de cumplir 26. Para la ciudadanía, USCIS puede denegar una solicitud si no inscribirse fue algo consciente e intencional: si tiene menos de 26, inscríbase primero; de 26 a 31 puede tener que demostrar que no fue consciente ni intencional; después de los 31 por lo general ya no cuenta en su contra. Es posible que USCIS ya haya enviado sus datos al Servicio Selectivo: verifique su estado en sss.gov."
+      }
+    },
+    {
+      "id": "tax-residency",
+      "citation": "IRC 7701(b)(1)(A)(i) (green card test); IRC 877(e)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "IRS: Alien Residency – Green Card Test", "url": "https://www.irs.gov/individuals/international-taxpayers/alien-residency-green-card-test", "verified": true },
+        { "title": "IRS: Taxation of Resident Aliens", "url": "https://www.irs.gov/individuals/international-taxpayers/taxation-of-resident-aliens", "verified": true },
+        { "title": "IRS: Expatriation Tax", "url": "https://www.irs.gov/individuals/international-taxpayers/expatriation-tax", "verified": true }
+      ],
+      "en": {
+        "title": "You are a US tax resident, wherever you live",
+        "summary": "Green card holders are US residents for federal tax and report worldwide income every year.",
+        "body": "For federal income tax, you are a US resident for any year you are a permanent resident at any time (the 'green card test'). You report your worldwide income on Form 1040, usually by April 15. This lasts until your status is given up in writing, or ended by USCIS or a court, even if you live abroad. Filing as a nonresident (for example, using a tax treaty to be treated as a resident of another country) can be seen as a sign you abandoned your green card, and for long-term residents it can trigger the expatriation tax rules (Forms 8833 and 8854). Talk to a tax professional before doing that."
+      },
+      "es": {
+        "title": "Usted es residente fiscal de EE. UU., viva donde viva",
+        "summary": "Los residentes permanentes son residentes de EE. UU. para el impuesto federal y declaran sus ingresos mundiales cada año.",
+        "body": "Para el impuesto federal sobre la renta, usted es residente de EE. UU. en cualquier año en que sea residente permanente en algún momento (la 'prueba de la tarjeta verde'). Declara sus ingresos mundiales en el Formulario 1040, por lo general antes del 15 de abril. Esto dura hasta que renuncie a su estatus por escrito, o hasta que USCIS o un tribunal lo terminen, aunque viva en el extranjero. Declarar como no residente (por ejemplo, usando un tratado fiscal para que se le considere residente de otro país) puede verse como señal de que abandonó su tarjeta verde, y para los residentes de largo plazo puede activar las reglas del impuesto de expatriación (Formularios 8833 y 8854). Hable con un profesional de impuestos antes de hacerlo."
+      }
+    },
+    {
+      "id": "voting",
+      "citation": "18 U.S.C. 611; INA 212(a)(10)(D), 237(a)(6)",
+      "lastChecked": "2026-12-22",
+      "lawyerReviewed": false,
+      "sources": [
+        { "title": "USCIS: Rights and Responsibilities of a Green Card Holder", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/rights-and-responsibilities-of-a-green-card-holder-permanent-resident", "verified": true }
+      ],
+      "en": {
+        "title": "Don't vote or claim to be a citizen",
+        "summary": "Voting in a federal election, or saying you are a citizen, can cost you your green card.",
+        "body": "Green card holders cannot vote in federal elections, and USCIS's guidance says permanent residents cannot vote in elections. Registering to vote or voting where only citizens may, or falsely claiming to be a US citizen (for example on a job or driver's license form), can lead to removal and can permanently block citizenship. If you are offered voter registration, say no. If you already registered or voted, talk to a lawyer before applying for anything."
+      },
+      "es": {
+        "title": "No vote ni diga que es ciudadano",
+        "summary": "Votar en una elección federal, o decir que es ciudadano, puede costarle su tarjeta verde.",
+        "body": "Los residentes permanentes no pueden votar en elecciones federales, y la guía de USCIS indica que los residentes permanentes no pueden votar en elecciones. Inscribirse para votar o votar donde solo pueden hacerlo los ciudadanos, o afirmar falsamente ser ciudadano estadounidense (por ejemplo, en un formulario de empleo o de licencia de conducir), puede llevar a la deportación y puede impedir de forma permanente la ciudadanía. Si le ofrecen inscribirse para votar, diga que no. Si ya se inscribió o votó, hable con un abogado antes de solicitar cualquier trámite."
+      }
+    }
+  ]
+}

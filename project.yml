@@ -1,0 +1,38 @@
+name: GreenCardHelper
+options:
+  bundleIdPrefix: org.usefulailab
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  GreenCardHelper:
+    type: application
+    platform: iOS
+    # The app compiles the core files directly (GreenCardCore is a Swift package only so its tests run on a Mac with `swift test`).
+    sources:
+      - GreenCardHelper
+      - path: GreenCardCore/Sources/GreenCardCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.usefulailab.GreenCardHelper
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Green Card Helper
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.reference
+        INFOPLIST_KEY_CFBundleLocalizations: [en, es]
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+schemes:
+  GreenCardHelper:
+    build:
+      targets:
+        GreenCardHelper: all
+    run:
+      config: Debug
