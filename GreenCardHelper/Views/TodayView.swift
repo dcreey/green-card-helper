@@ -92,7 +92,7 @@ struct DeadlineRow: View {
         case .age14Replacement:
             return (String(localized: "New card at age 14 (I-90)"), String(localized: "Turns 14 on \(opens)."))
         case .selectiveService:
-            return (String(localized: "Register with Selective Service"), String(localized: "By \(due), free at sss.gov."))
+            return (String(localized: "Selective Service: check you're registered"), String(localized: "Check or register by \(due), free at sss.gov. Registration is becoming automatic."))
         case .naturalization:
             return (String(localized: "Apply for citizenship (N-400)"), String(localized: "Earliest filing date by this app's count: \(opens). See Citizenship."))
         case .reentryPermit:

@@ -8,9 +8,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: How to Change Your Address (AR-11)", "url": "https://www.uscis.gov/ar-11", "verified": true },
-        { "title": "8 U.S.C. 1305 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1305", "verified": true },
-        { "title": "8 U.S.C. 1306 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1306", "verified": true }
+        {
+          "title": "USCIS: How to Change Your Address (AR-11)",
+          "url": "https://www.uscis.gov/ar-11",
+          "verified": true
+        },
+        {
+          "title": "8 U.S.C. 1305 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1305",
+          "verified": true
+        },
+        {
+          "title": "8 U.S.C. 1306 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1306",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Report a new address within 10 days",
@@ -29,9 +41,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: Form I-90", "url": "https://www.uscis.gov/i-90", "verified": true },
-        { "title": "USCIS: Replace Your Green Card", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/replace-your-green-card", "verified": true },
-        { "title": "8 CFR 264.5 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/264.5", "verified": true }
+        {
+          "title": "USCIS: Form I-90",
+          "url": "https://www.uscis.gov/i-90",
+          "verified": true
+        },
+        {
+          "title": "USCIS: Replace Your Green Card",
+          "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/replace-your-green-card",
+          "verified": true
+        },
+        {
+          "title": "8 CFR 264.5 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/264.5",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Renew a 10-year card in its last 6 months",
@@ -50,8 +74,16 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "8 U.S.C. 1304 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1304", "verified": true },
-        { "title": "USCIS: Form I-90", "url": "https://www.uscis.gov/i-90", "verified": true }
+        {
+          "title": "8 U.S.C. 1304 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1304",
+          "verified": true
+        },
+        {
+          "title": "USCIS: Form I-90",
+          "url": "https://www.uscis.gov/i-90",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Carry your card if you are 18 or older",
@@ -70,9 +102,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: Form I-751", "url": "https://www.uscis.gov/i-751", "verified": true },
-        { "title": "USCIS: Removing Conditions on Permanent Residence Based on Marriage", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/conditional-permanent-residence/removing-conditions-on-permanent-residence-based-on-marriage", "verified": true },
-        { "title": "8 CFR 216.4 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/216.4", "verified": true }
+        {
+          "title": "USCIS: Form I-751",
+          "url": "https://www.uscis.gov/i-751",
+          "verified": true
+        },
+        {
+          "title": "USCIS: Removing Conditions on Permanent Residence Based on Marriage",
+          "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/conditional-permanent-residence/removing-conditions-on-permanent-residence-based-on-marriage",
+          "verified": true
+        },
+        {
+          "title": "8 CFR 216.4 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/216.4",
+          "verified": true
+        }
       ],
       "en": {
         "title": "2-year card from marriage: file I-751 in the last 90 days",
@@ -91,8 +135,16 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: Form I-829", "url": "https://www.uscis.gov/i-829", "verified": true },
-        { "title": "USCIS: Remove Conditions on Permanent Residence for Entrepreneurs (Investors)", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/conditional-permanent-residence/remove-conditions-on-permanent-residence-for-entrepreneurs-investors", "verified": false }
+        {
+          "title": "USCIS: Form I-829",
+          "url": "https://www.uscis.gov/i-829",
+          "verified": true
+        },
+        {
+          "title": "USCIS: Remove Conditions on Permanent Residence for Entrepreneurs (Investors)",
+          "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/conditional-permanent-residence/remove-conditions-on-permanent-residence-for-entrepreneurs-investors",
+          "verified": false
+        }
       ],
       "en": {
         "title": "2-year card from investment: file I-829 in the last 90 days",
@@ -111,8 +163,16 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "8 CFR 264.5 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/264.5", "verified": true },
-        { "title": "USCIS: Form I-90", "url": "https://www.uscis.gov/i-90", "verified": true }
+        {
+          "title": "8 CFR 264.5 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/264.5",
+          "verified": true
+        },
+        {
+          "title": "USCIS: Form I-90",
+          "url": "https://www.uscis.gov/i-90",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Children need a new card at 14",
@@ -131,8 +191,16 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "8 U.S.C. 1101 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1101", "verified": true },
-        { "title": "USCIS: International Travel as a Permanent Resident", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/international-travel-as-a-permanent-resident", "verified": true }
+        {
+          "title": "8 U.S.C. 1101 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "verified": true
+        },
+        {
+          "title": "USCIS: International Travel as a Permanent Resident",
+          "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/international-travel-as-a-permanent-resident",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Trips over 180 days: you are treated as seeking admission",
@@ -151,9 +219,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "8 CFR 211.1 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/211.1", "verified": true },
-        { "title": "USCIS: International Travel as a Permanent Resident", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/international-travel-as-a-permanent-resident", "verified": true },
-        { "title": "State Department: Returning Resident (SB-1) Visas", "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/returning-resident-visas.html", "verified": false }
+        {
+          "title": "8 CFR 211.1 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/211.1",
+          "verified": true
+        },
+        {
+          "title": "USCIS: International Travel as a Permanent Resident",
+          "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/international-travel-as-a-permanent-resident",
+          "verified": true
+        },
+        {
+          "title": "State Department: Returning Resident (SB-1) Visas",
+          "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/returning-resident-visas.html",
+          "verified": false
+        }
       ],
       "en": {
         "title": "Trips of a year or more: the card no longer gets you back in",
@@ -172,9 +252,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: Form I-131", "url": "https://www.uscis.gov/i-131", "verified": true },
-        { "title": "USCIS: Form I-131 instructions (PDF)", "url": "https://www.uscis.gov/sites/default/files/document/forms/i-131instr.pdf", "verified": false },
-        { "title": "8 CFR 223.3 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/223.3", "verified": true }
+        {
+          "title": "USCIS: Form I-131",
+          "url": "https://www.uscis.gov/i-131",
+          "verified": true
+        },
+        {
+          "title": "USCIS: Form I-131 instructions (PDF)",
+          "url": "https://www.uscis.gov/sites/default/files/document/forms/i-131instr.pdf",
+          "verified": false
+        },
+        {
+          "title": "8 CFR 223.3 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/223.3",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Get a reentry permit before a long trip",
@@ -193,9 +285,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 3: Continuous Residence", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-3", "verified": true },
-        { "title": "8 CFR 316.5 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/316.5", "verified": true },
-        { "title": "8 U.S.C. 1427 (Cornell LII)", "url": "https://www.law.cornell.edu/uscode/text/8/1427", "verified": true }
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 3: Continuous Residence",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-3",
+          "verified": true
+        },
+        {
+          "title": "8 CFR 316.5 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/316.5",
+          "verified": true
+        },
+        {
+          "title": "8 U.S.C. 1427 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1427",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Long trips can reset the citizenship clock",
@@ -214,8 +318,16 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 4: Physical Presence", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-4", "verified": true },
-        { "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 3", "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-3", "verified": true }
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 4: Physical Presence",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-4",
+          "verified": true
+        },
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 3",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-3",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Be in the US at least half the time",
@@ -234,9 +346,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 6: Jurisdiction, Place of Residence, and Early Filing", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6", "verified": true },
-        { "title": "8 CFR 334.2 (Cornell LII)", "url": "https://www.law.cornell.edu/cfr/text/8/334.2", "verified": true },
-        { "title": "USCIS Early Filing Calculator", "url": "https://www.uscis.gov/early-filing-calculator", "verified": false }
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 6: Jurisdiction, Place of Residence, and Early Filing",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6",
+          "verified": true
+        },
+        {
+          "title": "8 CFR 334.2 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/334.2",
+          "verified": true
+        },
+        {
+          "title": "USCIS Early Filing Calculator",
+          "url": "https://www.uscis.gov/early-filing-calculator",
+          "verified": false
+        }
       ],
       "en": {
         "title": "Citizenship after 5 years, and you can file 90 days early",
@@ -255,8 +379,16 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 3: Spouses of U.S. Citizens Residing in the United States", "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-3", "verified": true },
-        { "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 1", "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-1", "verified": true }
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 3: Spouses of U.S. Citizens Residing in the United States",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-3",
+          "verified": true
+        },
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part G, Ch. 1",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-1",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Married to a citizen: citizenship after 3 years",
@@ -275,7 +407,11 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 6", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6", "verified": true }
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 6",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Live in your state for 3 months before filing",
@@ -294,7 +430,11 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: Form N-470", "url": "https://www.uscis.gov/n-470", "verified": true }
+        {
+          "title": "USCIS: Form N-470",
+          "url": "https://www.uscis.gov/n-470",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Working abroad for a year or more? Ask about Form N-470",
@@ -309,22 +449,40 @@
     },
     {
       "id": "selective-service",
-      "citation": "Military Selective Service Act, 50 U.S.C. 3802; USCIS Policy Manual Vol. 12, Part D, Ch. 7",
+      "citation": "Military Selective Service Act, 50 U.S.C. 3802 (as amended by the FY2026 NDAA: automatic registration); USCIS Policy Manual Vol. 12, Part D, Ch. 7",
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "Selective Service System: Immigrants", "url": "https://www.sss.gov/register/immigrants/", "verified": false },
-        { "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 7: Attachment to the Constitution", "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-7", "verified": true }
+        {
+          "title": "Selective Service System: Was I required to register?",
+          "url": "https://www.sss.gov/required-to-register/",
+          "verified": true
+        },
+        {
+          "title": "Selective Service System: Verify your registration",
+          "url": "https://www.sss.gov/verify/",
+          "verified": true
+        },
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 7: Attachment to the Constitution",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-7",
+          "verified": true
+        },
+        {
+          "title": "Military Times (news, April 2026): automatic registration to begin in December",
+          "url": "https://www.militarytimes.com/news/your-military/2026/04/08/automatic-registration-for-us-military-draft-eligible-men-to-begin-in-december/",
+          "verified": false
+        }
       ],
       "en": {
         "title": "Men 18 to 25: register with Selective Service",
-        "summary": "Male green card holders must register within 30 days of turning 18, or of arriving if they are 18 to 25.",
-        "body": "Men who live in the US, including green card holders, must register with the Selective Service System within 30 days of their 18th birthday, or within 30 days of arriving if they come to live in the US between 18 and 25. Registration is free and online at sss.gov. You cannot register after turning 26. For citizenship, USCIS can deny an application if failing to register was knowing and willful: under 26, register first; from 26 to 31 you may need to show it was not knowing or willful; over 31 it generally no longer counts against you. USCIS may have already sent your details to Selective Service: check your status at sss.gov."
+        "summary": "Male green card holders 18 to 25 must be registered with Selective Service. Registration is becoming automatic: check your status at sss.gov.",
+        "body": "Men who live in the US, including green card holders, must be registered with the Selective Service System from age 18 until they turn 26. Until now men had to register themselves within 30 days of turning 18, or of arriving if they came to live in the US between 18 and 25. A 2025 law (the FY2026 defense bill) changes this to automatic registration from government records, starting around December 2026; how it applies to each person was still being settled when this was written. Either way, check your status for free at sss.gov (you can use your A-Number), and register or update your details if you are not on file. You cannot register after turning 26. For citizenship, USCIS can deny an application if failing to register was knowing and willful: under 26, register first; from 26 to 31 you may need to show it was not knowing or willful; over 31 it generally no longer counts against you."
       },
       "es": {
         "title": "Hombres de 18 a 25 años: inscríbanse en el Servicio Selectivo",
-        "summary": "Los residentes permanentes varones deben inscribirse dentro de los 30 días después de cumplir 18 años, o de llegar si tienen entre 18 y 25.",
-        "body": "Los hombres que viven en EE. UU., incluidos los residentes permanentes, deben inscribirse en el Sistema de Servicio Selectivo dentro de los 30 días después de cumplir 18 años, o dentro de los 30 días después de llegar si vienen a vivir a EE. UU. entre los 18 y los 25 años. La inscripción es gratuita y en línea en sss.gov. No puede inscribirse después de cumplir 26. Para la ciudadanía, USCIS puede denegar una solicitud si no inscribirse fue algo consciente e intencional: si tiene menos de 26, inscríbase primero; de 26 a 31 puede tener que demostrar que no fue consciente ni intencional; después de los 31 por lo general ya no cuenta en su contra. Es posible que USCIS ya haya enviado sus datos al Servicio Selectivo: verifique su estado en sss.gov."
+        "summary": "Los residentes permanentes varones de 18 a 25 años deben estar inscritos en el Servicio Selectivo. La inscripción está pasando a ser automática: verifique su estado en sss.gov.",
+        "body": "Los hombres que viven en EE. UU., incluidos los residentes permanentes, deben estar inscritos en el Sistema de Servicio Selectivo desde los 18 años hasta cumplir 26. Hasta ahora debían inscribirse ellos mismos dentro de los 30 días después de cumplir 18 años, o de llegar si vinieron a vivir a EE. UU. entre los 18 y los 25. Una ley de 2025 (la ley de defensa del año fiscal 2026) cambia esto a una inscripción automática a partir de registros del gobierno, desde alrededor de diciembre de 2026; cuando se escribió esto aún se estaba definiendo cómo se aplica a cada persona. En cualquier caso, verifique su estado gratis en sss.gov (puede usar su número A), e inscríbase o actualice sus datos si no aparece. No puede inscribirse después de cumplir 26. Para la ciudadanía, USCIS puede denegar una solicitud si no inscribirse fue algo consciente e intencional: si tiene menos de 26, inscríbase primero; de 26 a 31 puede tener que demostrar que no fue consciente ni intencional; después de los 31 por lo general ya no cuenta en su contra."
       }
     },
     {
@@ -333,9 +491,21 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "IRS: Alien Residency – Green Card Test", "url": "https://www.irs.gov/individuals/international-taxpayers/alien-residency-green-card-test", "verified": true },
-        { "title": "IRS: Taxation of Resident Aliens", "url": "https://www.irs.gov/individuals/international-taxpayers/taxation-of-resident-aliens", "verified": true },
-        { "title": "IRS: Expatriation Tax", "url": "https://www.irs.gov/individuals/international-taxpayers/expatriation-tax", "verified": true }
+        {
+          "title": "IRS: Alien Residency – Green Card Test",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/alien-residency-green-card-test",
+          "verified": true
+        },
+        {
+          "title": "IRS: Taxation of Resident Aliens",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/taxation-of-resident-aliens",
+          "verified": true
+        },
+        {
+          "title": "IRS: Expatriation Tax",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/expatriation-tax",
+          "verified": true
+        }
       ],
       "en": {
         "title": "You are a US tax resident, wherever you live",
@@ -354,7 +524,11 @@
       "lastChecked": "2026-12-22",
       "lawyerReviewed": false,
       "sources": [
-        { "title": "USCIS: Rights and Responsibilities of a Green Card Holder", "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/rights-and-responsibilities-of-a-green-card-holder-permanent-resident", "verified": true }
+        {
+          "title": "USCIS: Rights and Responsibilities of a Green Card Holder",
+          "url": "https://www.uscis.gov/green-card/after-we-grant-your-green-card/rights-and-responsibilities-of-a-green-card-holder-permanent-resident",
+          "verified": true
+        }
       ],
       "en": {
         "title": "Don't vote or claim to be a citizen",

@@ -22,8 +22,8 @@
 "If you miss %@, your status can end automatically. File now or talk to a lawyer." = "Si deja pasar el %1$@, su estatus puede terminar automáticamente. Presente ahora o hable con un abogado.";
 "New card needed at 14" = "Nueva tarjeta a los 14 años";
 "A green card holder who turns 14 needs a new card (Form I-90)." = "Un residente permanente que cumple 14 años necesita una nueva tarjeta (Formulario I-90).";
-"Register with Selective Service" = "Inscríbase en el Servicio Selectivo";
-"Register for free at sss.gov by %@." = "Inscríbase gratis en sss.gov a más tardar el %1$@.";
+"Selective Service: check you're registered" = "Servicio Selectivo: verifique que está inscrito";
+"Check your registration at sss.gov. If you're not on file, register by %@." = "Verifique su inscripción en sss.gov. Si no aparece, inscríbase a más tardar el %1$@.";
 "1 week left: Selective Service" = "Queda 1 semana: Servicio Selectivo";
 "Citizenship: 1 week to go" = "Ciudadanía: falta 1 semana";
 "By this app's count, you can file Form N-400 from %@. Check the date with USCIS's calculator." = "Según el cálculo de esta app, puede presentar el Formulario N-400 desde el %1$@. Verifique la fecha con la calculadora de USCIS.";
@@ -136,7 +136,7 @@
 "File between %@ and %@. Missing it can end your status." = "Presente entre el %1$@ y el %2$@. Si no lo hace, su estatus puede terminar.";
 "New card at age 14 (I-90)" = "Nueva tarjeta a los 14 años (I-90)";
 "Turns 14 on %@." = "Cumple 14 años el %1$@.";
-"By %@, free at sss.gov." = "A más tardar el %1$@, gratis en sss.gov.";
+"Check or register by %@, free at sss.gov. Registration is becoming automatic." = "Verifique o inscríbase a más tardar el %1$@, gratis en sss.gov. La inscripción está pasando a ser automática.";
 "Apply for citizenship (N-400)" = "Solicite la ciudadanía (N-400)";
 "Earliest filing date by this app's count: %@. See Citizenship." = "Primera fecha para presentar según esta app: %1$@. Vea Ciudadanía.";
 "Reentry permit for your long trip" = "Permiso de reingreso para su viaje largo";

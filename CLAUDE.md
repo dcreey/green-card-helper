@@ -1,0 +1,23 @@
+# Green Card Helper
+
+iPhone app (SwiftUI, iOS 17+) that reminds green card holders of their deadlines and explains the rules in plain English and Spanish. On-device only: no account, no network code, no server.
+
+- `GreenCardCore/`: the rules (`Resources/rules.json`) and every date calculation, as a Swift package with no UI. Tests: `swift test --package-path GreenCardCore`. The app compiles these same files directly (see `project.yml`).
+- `GreenCardHelper/`: the SwiftUI app. Project made by XcodeGen from `project.yml` (`xcodegen generate`; the `.xcodeproj` isn't committed).
+- Spanish UI text lives in `tools/es_strings.py`; run `python3 tools/es_strings.py` after changing any UI string (CI fails if a string has no translation). Rule text is in `rules.json`, English and Spanish side by side.
+- Every rule in `rules.json` has a citation, official source links and a `lastChecked` date. `lawyerReviewed` stays false until an immigration lawyer has checked it. Change a rule and its date calculation together, with a test.
+- Dates are `CivilDate` (no time zone). Never do date math on `Date` in the local time zone.
+- Never add networking, analytics or third-party SDKs. Demo data (`-demo` launch argument) is never saved.
+- Use only made-up data in tests and screenshots.
+
+<!-- lab-rules:start -->
+## Useful AI Lab rules
+
+This repository is part of the Useful AI Lab (usefulailab.org). The full rules, and the script that checks them, are in the lab's site repo: `docs/lab-rules.md` and `tools/audit-repos.js` in github.com/dcreey/useful-ai-lab. In short:
+
+- No running cost: no paid servers or paid/metered APIs, AI included. No tracking, ads or third-party scripts.
+- No secrets in the repo, ever. No private tooling blocks (such as `rtk-instructions`) in committed files.
+- Pin everything: actions by commit SHA with the version as a comment, containers by digest, dependencies in a lock file or `==`, tools a workflow installs by version, downloaded binaries by sha256.
+- Workflows: top-level `permissions:`, `persist-credentials: false` on checkout, values reach `run:` scripts through `env:`. Keep the Security workflow, CI and Dependabot green.
+- Commit freely; push to main only when the owner says so (main is live).
+<!-- lab-rules:end -->

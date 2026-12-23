@@ -46,9 +46,9 @@ enum NotificationScheduler {
         case .age14:
             return (String(localized: "New card needed at 14"), String(localized: "A green card holder who turns 14 needs a new card (Form I-90)."))
         case .selectiveServiceStart:
-            return (String(localized: "Register with Selective Service"), String(localized: "Register for free at sss.gov by \(d)."))
+            return (String(localized: "Selective Service: check you're registered"), String(localized: "Check your registration at sss.gov. If you're not on file, register by \(d)."))
         case .selectiveServiceWeekLeft:
-            return (String(localized: "1 week left: Selective Service"), String(localized: "Register for free at sss.gov by \(d)."))
+            return (String(localized: "1 week left: Selective Service"), String(localized: "Check your registration at sss.gov. If you're not on file, register by \(d)."))
         case .naturalizationWeekBefore:
             return (String(localized: "Citizenship: 1 week to go"), String(localized: "By this app's count, you can file Form N-400 from \(d). Check the date with USCIS's calculator."))
         case .naturalizationOpens:

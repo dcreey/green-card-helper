@@ -1,0 +1,47 @@
+# Green Card Helper
+
+Reminders and plain-language help for green card holders, so they stay on the right side of the rules. A free iPhone app, in English and Spanish, that runs entirely on the phone: no account, no server, nothing sent anywhere.
+
+Project page: https://usefulailab.org/projects/green-card-helper
+
+**Status: proof of concept.** The rules have not been reviewed by an immigration lawyer yet (see [REPORT.md](REPORT.md)). It explains the rules; it is not legal advice.
+
+| Today | Citizenship | Trips | A rule | Help |
+| --- | --- | --- | --- | --- |
+| ![](docs/screenshots/en-2-today.png) | ![](docs/screenshots/en-3-citizenship.png) | ![](docs/screenshots/en-4-trips.png) | ![](docs/screenshots/en-6-rule-address.png) | ![](docs/screenshots/es-7-help.png) |
+
+## What it does
+
+- **Set up** from your card: card type (10-year, or 2-year from marriage or investment), "resident since" and "expires" dates, and optionally date of birth, marriage to a US citizen and when you moved to your state.
+- **Reminders** (local notifications only) for: reporting a new address within 10 days (AR-11), renewing a 10-year card in its last 6 months (I-90), the 90-day window to remove conditions on a 2-year card (I-751 / I-829), a new card at 14, Selective Service, the earliest citizenship filing date, coming back before 180 days or a year abroad, a reentry permit before a long trip, and tax time.
+- **Trips**: counts days abroad the way USCIS does (the day you leave and the day you return count as days in the US), warns at 180 days and a year, and includes planned trips so you can see how a trip would move your citizenship date.
+- **Citizenship**: the earliest N-400 filing date on the 5-year path and, if married to a citizen, the 3-year path: 90-day early filing, marriage and spouse-citizenship dates, physical presence (913 / 548 days), and trips of a year or more. It says which rule set the date.
+- **Rules**: 18 rules in plain words, each with its law citation, links to the official sources and the date they were last checked.
+- **Help**: says plainly that it is not legal advice and links to free and low-cost legal help (DOJ lists, the National Immigration Legal Services Directory, USCIS's guide to avoiding scams).
+
+## Run it
+
+Needs a Mac with Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) 2.45.4.
+
+```sh
+xcodegen generate                                  # makes GreenCardHelper.xcodeproj from project.yml
+open GreenCardHelper.xcodeproj                     # run on a simulator or phone
+swift test --package-path GreenCardCore            # unit tests for every rule and date calculation
+python3 tools/es_strings.py                        # after changing UI text: regenerate the Spanish strings
+```
+
+Launch arguments for trying it: `-demo` shows made-up sample data (never saved), `-tab N` opens a tab, `-rule <id>` opens a rule.
+
+Layout: `GreenCardCore/` holds the rules (`Sources/GreenCardCore/Resources/rules.json`) and all date math, with tests; `GreenCardHelper/` is the SwiftUI app. Research, sources and decisions are in [RESEARCH.md](RESEARCH.md), [SOURCES.md](SOURCES.md) and [DECISIONS.md](DECISIONS.md).
+
+## Cost
+
+Nothing to run. The app has no server, no paid services, no AI, no analytics and no ads; reminders are local notifications. Publishing it on the App Store needs an Apple Developer account ($99 a year).
+
+## Privacy
+
+Everything stays on the phone in the app's own storage (encrypted while the phone is locked). The app contains no networking code. Links to official pages open in the browser only when tapped.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
