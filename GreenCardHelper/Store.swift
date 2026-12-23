@@ -5,7 +5,15 @@ import SwiftUI
 /// Nothing is ever sent anywhere: the app has no networking code.
 @MainActor
 final class Store: ObservableObject {
-    @Published var profile: Profile? { didSet { save(); NotificationScheduler.reschedule(for: profile) } }
+    @Published var profile: Profile? {
+        didSet {
+            // Sample data is never saved or turned into reminders, so trying the demo can't overwrite real data.
+            guard !isDemo else { return }
+            save()
+            NotificationScheduler.reschedule(for: profile)
+        }
+    }
+    let isDemo = ProcessInfo.processInfo.arguments.contains("-demo")
     let rules = RuleBook.load()
 
     private let fileURL: URL
@@ -14,7 +22,7 @@ final class Store: ObservableObject {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         self.fileURL = fileURL ?? dir.appendingPathComponent("profile.json")
-        if ProcessInfo.processInfo.arguments.contains("-demo") {
+        if isDemo {
             profile = Store.demoProfile(today: .today())
         } else if let data = try? Data(contentsOf: self.fileURL) {
             profile = try? JSONDecoder().decode(Profile.self, from: data)
@@ -42,10 +50,10 @@ final class Store: ObservableObject {
         p.livingInStateSince = today.adding(years: -2)
         p.lastMove = today.adding(days: -3)
         p.trips = [
-            Trip(departed: today.adding(years: -3).adding(days: 10), returned: today.adding(years: -3).adding(days: 31), note: "Family visit"),
-            Trip(departed: today.adding(years: -2).adding(months: 2), returned: today.adding(years: -2).adding(months: 2).adding(days: 200), note: "Work project"),
-            Trip(departed: today.adding(months: -5), returned: today.adding(months: -5).adding(days: 9), note: "Wedding"),
-            Trip(departed: today.adding(months: 2), returned: today.adding(months: 2).adding(days: 14), note: "Planned vacation")
+            Trip(departed: today.adding(years: -3).adding(days: 10), returned: today.adding(years: -3).adding(days: 31), note: String(localized: "Family visit")),
+            Trip(departed: today.adding(years: -2).adding(months: 2), returned: today.adding(years: -2).adding(months: 2).adding(days: 200), note: String(localized: "Work project")),
+            Trip(departed: today.adding(months: -5), returned: today.adding(months: -5).adding(days: 9), note: String(localized: "Wedding")),
+            Trip(departed: today.adding(months: 2), returned: today.adding(months: 2).adding(days: 14), note: String(localized: "Planned vacation"))
         ]
         return p
     }

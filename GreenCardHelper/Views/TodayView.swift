@@ -63,6 +63,10 @@ struct DeadlineRow: View {
 
     static func state(_ d: Deadline, today: CivilDate) -> State {
         if let due = d.due {
+            if due < today && d.kind == .selectiveService {
+                // Late registration is still accepted until the 26th birthday (sss.gov).
+                return State(icon: "exclamationmark.triangle.fill", color: .orange, label: String(localized: "Late: you can still register until you turn 26"))
+            }
             if due < today { return State(icon: "exclamationmark.triangle.fill", color: .red, label: String(localized: "Past due: get help now")) }
             if d.opens <= today {
                 let left = today.days(to: due)
