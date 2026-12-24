@@ -72,3 +72,13 @@ final class GeographyTests: XCTestCase {
         XCTAssertFalse(USGeography.classify(latitude: 21.31, longitude: -157.86).nearBorder)   // Honolulu
     }
 }
+
+final class LocationRuleTextTests: XCTestCase {
+    func testRulesLinkedFromTheTripsScreenExist() {
+        let book = RuleBook.load()
+        for id in ["travel-180-days", "continuous-residence", "travel-one-year", "physical-presence", "where-the-us-is", "address-change"] {
+            XCTAssertNotNil(book.rule(id), id)
+        }
+        XCTAssertTrue(book.rule("where-the-us-is")!.en.body.contains("American Samoa"))
+    }
+}

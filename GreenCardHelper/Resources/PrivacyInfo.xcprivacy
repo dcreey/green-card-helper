@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- No tracking, no data collected (everything stays in the app's own storage on the phone), no required-reason APIs. -->
+<!-- No tracking, no data collected: everything, including the optional coarse location history, stays in the app's own storage on the
+     phone and is never sent off it (Apple counts data as "collected" only when it leaves the device). No required-reason APIs
+     (no UserDefaults, no file timestamps, no disk space, no system boot time). -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>

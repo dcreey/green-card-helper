@@ -51,7 +51,7 @@ struct HelpView: View {
                     Button("Delete all data", role: .destructive) { confirmDelete = true }
                 }
                 Section("Privacy") {
-                    Text("Everything you enter stays on this phone, in the app's own storage. There is no account, no server, no tracking and no ads. The app contains no networking code; links open in your browser only when you tap them. Reminders are local notifications created on the phone.")
+                    Text("Everything you enter stays on this phone, in the app's own storage. There is no account, no server, no tracking and no ads. The app contains no networking code; links open in your browser only when you tap them. Reminders are local notifications created on the phone. Location is off unless you turn on Find trips automatically; then the app keeps only the days you were in or outside the US and areas rounded to about 1 km, decided on the phone, and you can delete that history at any time (Trips → Find trips automatically).")
                 }
                 Section {
                     Link("About this project (usefulailab.org)", destination: URL(string: "https://usefulailab.org/projects/green-card-helper")!)

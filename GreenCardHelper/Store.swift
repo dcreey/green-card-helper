@@ -38,6 +38,8 @@ final class Store: ObservableObject {
     /// The file exists but couldn't be read (the phone is locked). Saving is off until it is read.
     private var profileUnreadable = false
     private var locationUnreadable = false
+    /// Re-reads the files when the phone is unlocked (Store lives for the whole run, so it's never removed).
+    private var unlockObserver: NSObjectProtocol?
 
     init(fileURL: URL? = nil) {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -48,7 +50,7 @@ final class Store: ObservableObject {
             profile = Store.demoProfile(today: .today())
         } else {
             loadFiles()
-            NotificationCenter.default.addObserver(forName: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil,
+            unlockObserver = NotificationCenter.default.addObserver(forName: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil,
                                                    queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.reloadIfNeeded() }
             }

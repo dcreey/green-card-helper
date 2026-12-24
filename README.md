@@ -14,9 +14,11 @@ Project page: https://usefulailab.org/projects/green-card-helper
 
 - **Set up** from your card: card type (10-year, or 2-year from marriage or investment), "resident since" and "expires" dates, and optionally date of birth, marriage to a US citizen and when you moved to your state.
 - **Reminders** (local notifications only) for: reporting a new address within 10 days (AR-11), renewing a 10-year card in its last 6 months (I-90), the 90-day window to remove conditions on a 2-year card (I-751 / I-829), a new card at 14, Selective Service, the earliest citizenship filing date, coming back before 180 days or a year abroad, a reentry permit before a long trip, and tax time.
-- **Trips**: counts days abroad the way USCIS does (the day you leave and the day you return count as days in the US), warns at 180 days and a year, and includes planned trips so you can see how a trip would move your citizenship date.
+- **Trips**: counts days abroad the way USCIS does (the day you leave and the day you return count as days in the US), warns before 180 days (at about 5 months) and before a year, warns when days in the US for citizenship (913 in 5 years, 548 in 3) are getting low, and includes planned trips so you can see how a trip would move your citizenship date. Add, edit and delete trips by hand.
+- **Find trips automatically** (optional, off by default): with location on, the app notices when the phone leaves and comes back to the US and adds the trip for you to check. It decides "in the US or not" on the phone from a coarse built-in outline (no geocoding service), and near a border it doesn't guess. Two modes: only when you open the app (While Using), or also in the background with the phone's low-power location (Always).
+- **Have you moved?**: with location on, after 5 days in a row somewhere new in the US (more than 25 km from your home area) it asks. Yes sets the 10-day address reminder (AR-11), which repeats until you mark it done; No means it never asks about that place again.
 - **Citizenship**: the earliest N-400 filing date on the 5-year path and, if married to a citizen, the 3-year path: 90-day early filing, marriage and spouse-citizenship dates, physical presence (913 / 548 days), and trips of a year or more. It says which rule set the date.
-- **Rules**: 18 rules in plain words, each with its law citation, links to the official sources and the date they were last checked.
+- **Rules**: 19 rules in plain words, each with its law citation, links to the official sources and the date they were last checked.
 - **Help**: says plainly that it is not legal advice and links to free and low-cost legal help (DOJ lists, the National Immigration Legal Services Directory, USCIS's guide to avoiding scams).
 
 ## Run it
@@ -51,6 +53,8 @@ Nothing to run. The app has no server, no paid services, no AI, no analytics and
 ## Privacy
 
 Everything stays on the phone in the app's own storage (encrypted while the phone is locked). The app contains no networking code. Links to official pages open in the browser only when tapped.
+
+Location is off unless you turn it on. When it's on, the app keeps only what the features need: the days you were in or outside the US, your home area and places you stayed rounded to about 1 km, and your "not moved" answers. No trail of locations, no exact coordinates, nothing sent anywhere (not even to a geocoding service). Trips → Find trips automatically → Delete location history removes it; Delete all data removes everything. The App Store privacy label is "Data Not Collected", because nothing leaves the phone. Design and limits: DECISIONS.md #23–29.
 
 ## License
 

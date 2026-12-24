@@ -35,7 +35,7 @@ struct TripsView: View {
                             LabeledContent("Back by, to stay under a year", value: Absence.returnByOneYear(departed: t.departed).formatted)
                             Text("More than 6 months away may break continuous residence for citizenship. A year or more breaks it, and without a reentry permit your green card may no longer get you back in.")
                                 .font(.footnote)
-                            ForEach(["travel-180-days", "continuous-residence", "travel-one-year", "physical-presence"], id: \.self) { id in
+                            ForEach(["travel-180-days", "continuous-residence", "travel-one-year", "physical-presence", "where-the-us-is"], id: \.self) { id in
                                 if let r = store.rules.rule(id) {
                                     NavigationLink(r.text(for: AppLanguage.current).title) { RuleDetailView(rule: r) }.font(.footnote)
                                 }

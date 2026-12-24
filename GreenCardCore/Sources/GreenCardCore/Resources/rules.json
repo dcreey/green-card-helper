@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "lastChecked": "2026-12-22",
+  "lastChecked": "2026-12-24",
   "rules": [
     {
       "id": "address-change",
       "citation": "INA 265(a), 8 U.S.C. 1305(a); penalty: 8 U.S.C. 1306(b)",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-24",
       "lawyerReviewed": false,
       "sources": [
         {
@@ -188,7 +188,7 @@
     {
       "id": "travel-180-days",
       "citation": "INA 101(a)(13)(C)(ii), 8 U.S.C. 1101(a)(13)(C)(ii)",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-24",
       "lawyerReviewed": false,
       "sources": [
         {
@@ -216,7 +216,7 @@
     {
       "id": "travel-one-year",
       "citation": "8 CFR 211.1(a)(2); INA 101(a)(27)(A)",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-24",
       "lawyerReviewed": false,
       "sources": [
         {
@@ -249,7 +249,7 @@
     {
       "id": "reentry-permit",
       "citation": "INA 223; 8 CFR 223.2, 223.3(a)(1); Form I-131",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-24",
       "lawyerReviewed": false,
       "sources": [
         {
@@ -261,6 +261,11 @@
           "title": "USCIS: Form I-131 instructions (PDF)",
           "url": "https://www.uscis.gov/sites/default/files/document/forms/i-131instr.pdf",
           "verified": false
+        },
+        {
+          "title": "8 CFR 223.2 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/cfr/text/8/223.2",
+          "verified": true
         },
         {
           "title": "8 CFR 223.3 (Cornell LII)",
@@ -282,7 +287,7 @@
     {
       "id": "continuous-residence",
       "citation": "INA 316(b), 8 U.S.C. 1427(b); 8 CFR 316.5(c)(1)",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-24",
       "lawyerReviewed": false,
       "sources": [
         {
@@ -315,7 +320,7 @@
     {
       "id": "physical-presence",
       "citation": "INA 316(a), 8 U.S.C. 1427(a); INA 319(a)",
-      "lastChecked": "2026-12-22",
+      "lastChecked": "2026-12-24",
       "lawyerReviewed": false,
       "sources": [
         {
@@ -338,6 +343,34 @@
         "title": "Esté en EE. UU. al menos la mitad del tiempo",
         "summary": "913 días en EE. UU. en los 5 años antes de presentar (548 días en 3 años si está casado con un ciudadano).",
         "body": "Además de la residencia continua, debe haber estado físicamente en EE. UU. al menos la mitad del período: al menos 913 días (30 meses) de los 5 años antes de presentar la solicitud, o 548 días (18 meses) de los 3 años antes en la vía por matrimonio. USCIS cuenta el día en que sale y el día en que regresa como días en EE. UU. Muchos viajes cortos pueden sumar aunque ninguno sea largo."
+      }
+    },
+    {
+      "id": "where-the-us-is",
+      "citation": "INA 101(a)(38), 8 U.S.C. 1101(a)(38)",
+      "lastChecked": "2026-12-24",
+      "lawyerReviewed": false,
+      "sources": [
+        {
+          "title": "8 U.S.C. 1101 (Cornell LII)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "verified": true
+        },
+        {
+          "title": "USCIS Policy Manual, Vol. 12, Part D, Ch. 4: Physical Presence",
+          "url": "https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-4",
+          "verified": true
+        }
+      ],
+      "en": {
+        "title": "What counts as being in the US",
+        "summary": "For immigration law, the US is the states, DC, Puerto Rico, Guam, the US Virgin Islands and the Northern Mariana Islands.",
+        "body": "When immigration law talks about the United States as a place, it means the continental United States, Alaska, Hawaii, Puerto Rico, Guam, the US Virgin Islands and the Commonwealth of the Northern Mariana Islands. American Samoa and the minor outlying islands (such as Midway and Wake) are not on that list, so time there may count as time outside the US; ask a lawyer if this applies to you. For the Northern Mariana Islands, USCIS counts physical presence only from November 28, 2009. If you turn on Find trips automatically, the app decides on the phone, from a simple built-in map, whether you are in the US. Near a border (for example Detroit and Windsor, or El Paso and Juárez) it doesn't decide, so short crossings there are not counted: add them by hand."
+      },
+      "es": {
+        "title": "Qué cuenta como estar en EE. UU.",
+        "summary": "Para la ley de inmigración, EE. UU. son los estados, DC, Puerto Rico, Guam, las Islas Vírgenes de EE. UU. y las Islas Marianas del Norte.",
+        "body": "Cuando la ley de inmigración habla de Estados Unidos como lugar, se refiere a los Estados Unidos continentales, Alaska, Hawái, Puerto Rico, Guam, las Islas Vírgenes de EE. UU. y el Estado Libre Asociado de las Islas Marianas del Norte. Samoa Americana y las islas menores alejadas (como Midway y Wake) no están en esa lista, así que el tiempo allí puede contar como tiempo fuera de EE. UU.; consulte a un abogado si esto le aplica. Para las Islas Marianas del Norte, USCIS cuenta la presencia física solo desde el 28 de noviembre de 2009. Si activa Encontrar viajes automáticamente, la app decide en el teléfono, con un mapa sencillo incluido, si usted está en EE. UU. Cerca de una frontera (por ejemplo Detroit y Windsor, o El Paso y Juárez) no decide, así que los cruces cortos allí no se cuentan: agréguelos a mano."
       }
     },
     {
