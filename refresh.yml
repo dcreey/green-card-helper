@@ -1,0 +1,25 @@
+# Manual refreshes for Green Card Reminders (lab rule 35). Read weekly by tools/refreshes.mjs in useful-ai-lab.
+
+- id: uscis-rules-review
+  what: "Re-read USCIS's rules, forms pages and Policy Manual chapters behind every rule in rules.json"
+  why_manual: "The app has no network code; each rule's citation and sources are re-read by a person and its lastChecked date updated"
+  schedule: { months: [3, 6, 9, 12], day: 15 }
+  lead_days: 14
+  who: agent
+  agent_prompt: "In ~/dev/green-card-helper, re-read every official source in SOURCES.md and each rule's sources in GreenCardCore/Sources/GreenCardCore/Resources/rules.json (USCIS form pages for AR-11, I-90, I-751, I-829, I-131, N-470, N-400, and the Policy Manual chapters). Where a rule changed, change the rule and its date calculation together with a test (English and Spanish), update lastChecked on every rule re-read, keep lawyerReviewed false, run swift test --package-path GreenCardCore, and commit. Don't push."
+  done_when: { path: GreenCardCore/Sources/GreenCardCore/Resources/rules.json, match: '"lastChecked"' }
+  est_time: 2h
+  est_cost: $0
+  confirm: "The app shows no USCIS fees or form edition dates, so a fee change needs no update; check that's still true"
+
+- id: testflight-build
+  what: Upload a new TestFlight build before the current one expires (90 days)
+  why_manual: "TestFlight builds expire after 90 days; uploading needs the owner's App Store Connect key and approval (upload only when the owner says so)"
+  schedule: { every_days: 80 }
+  lead_days: 10
+  who: owner
+  agent_prompt: "In ~/dev/green-card-helper, raise CURRENT_PROJECT_VERSION in project.yml, run python3 tools/es_strings.py and swift test --package-path GreenCardCore, commit, and tell the owner to push main and run tools/release_testflight.sh with ASC_KEY_ID and ASC_ISSUER_ID set. Don't push or upload yourself."
+  done_when: { path: project.yml, match: 'CURRENT_PROJECT_VERSION: ' }
+  est_time: 30m
+  est_cost: "$0 (Apple Developer membership already paid)"
+  confirm: "That build 2 (project.yml, 2026-12-24) was actually uploaded; the version bump is the only record"
