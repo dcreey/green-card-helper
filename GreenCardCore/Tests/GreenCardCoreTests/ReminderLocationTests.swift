@@ -165,6 +165,13 @@ final class ReminderLocationTests: XCTestCase {
         ongoing.returned = d("2027-02-28")
         var reopened = ongoing; reopened.returned = nil
         XCTAssertEqual(DepartureNotice.newDepartures(before: [ongoing], after: [reopened], today: today).count, 1)
+        // Typed in today as "left yesterday, back on the 20th": going on, so notice; and the days left count from today.
+        let withReturn = Trip(departed: d("2027-02-28"), returned: d("2027-03-20"))
+        XCTAssertEqual(DepartureNotice.newDepartures(before: [], after: [withReturn], today: today).count, 1)
+        var p = profile(); p.trips = [withReturn]
+        var open = withReturn; open.returned = nil
+        XCTAssertEqual(DepartureNotice(p, trip: withReturn, today: today).daysLeftFiveYear,
+                       DepartureNotice(p, trip: open, today: today).daysLeftFiveYear)
         // A planned trip with no return date, or a finished one: no notice.
         XCTAssertTrue(DepartureNotice.newDepartures(before: [], after: [planned, done], today: today).isEmpty)
         // A planned trip the app found has started (location moved its departure to today or earlier): notice.

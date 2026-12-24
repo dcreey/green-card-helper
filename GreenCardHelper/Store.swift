@@ -20,7 +20,7 @@ final class Store: ObservableObject {
             guard !isDemo, !profileUnreadable else { return }
             save()
             rescheduleReminders()
-            // "You've left the US" for a trip that has just started, found from location or typed in (DECISIONS #31). Not
+            // "You've left the US" for a trip that is now going on, found from location or typed in (DECISIONS #31). Not
             // when the profile is first read from the file (no old value), so it isn't sent again at every launch.
             if let old = oldValue, let p = profile {
                 for t in DepartureNotice.newDepartures(before: old.trips, after: p.trips, today: today) {

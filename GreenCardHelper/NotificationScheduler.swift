@@ -39,8 +39,7 @@ enum NotificationScheduler {
                    body: String(localized: "Trip saved: \(days) days abroad. Check the dates in Trips."))
     }
 
-    /// Sent once when the person leaves the US (found from location, or a trip typed in that has started and has no return
-    /// date): how long this trip can last before it matters, and the days abroad left before physical presence is at risk.
+    /// Sent once when the person leaves the US (found from location, or a trip typed in that is going on today): how long this trip can last before it matters, and the days abroad left before physical presence is at risk.
     static func notifyDeparture(_ p: Profile, trip: Trip) {
         let n = DepartureNotice(p, trip: trip, today: .today())
         deliverNow(id: "trip-departed-\(trip.id)", title: String(localized: "You've left the US"), body: departureText(n))
@@ -48,7 +47,7 @@ enum NotificationScheduler {
 
     static func departureText(_ n: DepartureNotice) -> String {
         let fine = n.fineUntil.formatted, year = n.underAYearUntil.formatted
-        var parts = [String(localized: "Under 6 months (back by \(fine)): fine. 6 months to a year (back by \(year)): may break continuous residence for citizenship. A year or more: needs a reentry permit (Form I-131) filed before leaving.")]
+        var parts = [String(localized: "Under 6 months (back by \(fine)): fine. 6 months to a year (back by \(year)): may break continuous residence for citizenship. A year or more needs a reentry permit (Form I-131) filed before you left; without one, be back by \(year).")]
         switch (n.daysLeftFiveYear, n.daysLeftThreeYear) {
         case let (left5?, left3?):
             parts.append(String(localized: "Days in the US for citizenship: at risk after about \(left5) more days abroad (913 in 5 years), or \(left3) on the 3-year path (548 in 3 years)."))
@@ -63,7 +62,8 @@ enum NotificationScheduler {
         return parts.joined(separator: " ")
     }
 
-    /// Delivered at once (no trigger), so rescheduling, which clears pending requests, can't cancel it.
+    /// Delivered at once (no trigger) rather than queued, so it isn't left waiting where rescheduling (which clears pending
+    /// requests) would cancel it.
     private static func deliverNow(id: String, title: String, body: String) {
         let content = UNMutableNotificationContent()
         content.title = title

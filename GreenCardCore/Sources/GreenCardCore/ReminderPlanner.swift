@@ -145,16 +145,18 @@ struct DepartureNotice: Equatable {
             guard let low = PresenceWatch.lowDay(trips: p.trips, ongoing: trip, path: path, margin: 0, withinYears: 5) else { return nil }
             // On `low` (abroad through the day before) the count is first under the minimum; the day before, abroad one day
             // less, it's still met. So this trip can have `departed.days(to: low) - 2` days abroad.
-            return Swift.max(0, trip.departed.days(to: low) - 2 - trip.daysAbroad(today: today))
+            // Days abroad so far, also for a trip with a planned return date (`daysAbroad` would count it to the end).
+            let soFar = Swift.max(0, trip.departed.days(to: today))
+            return Swift.max(0, trip.departed.days(to: low) - 2 - soFar)
         }
         daysLeftFiveYear = left(.fiveYear)
         daysLeftThreeYear = p.marriedToCitizen ? left(.threeYear) : nil
     }
 
-    /// Trips that have started, have no return date, and didn't before this change (new, or just marked "still abroad",
-    /// or a planned trip the app found has started): each gets the notice once.
+    /// Trips that are going on today (started, and no return date or one still ahead) and weren't before this change
+    /// (new, or just marked "still abroad", or a planned trip the app found has started): each gets the notice once.
     static func newDepartures(before: [Trip], after: [Trip], today: CivilDate) -> [Trip] {
-        func ongoing(_ t: Trip) -> Bool { t.returned == nil && t.departed <= today }
+        func ongoing(_ t: Trip) -> Bool { t.departed <= today && (t.returned.map { $0 > today } ?? true) }
         let wasOngoing = Set(before.filter(ongoing).map(\.id))
         return after.filter { ongoing($0) && !wasOngoing.contains($0.id) }
     }
