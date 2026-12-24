@@ -20,6 +20,13 @@ final class Store: ObservableObject {
             guard !isDemo, !profileUnreadable else { return }
             save()
             rescheduleReminders()
+            // "You've left the US" for a trip that has just started, found from location or typed in (DECISIONS #31). Not
+            // when the profile is first read from the file (no old value), so it isn't sent again at every launch.
+            if let old = oldValue, let p = profile {
+                for t in DepartureNotice.newDepartures(before: old.trips, after: p.trips, today: today) {
+                    NotificationScheduler.notifyDeparture(p, trip: t)
+                }
+            }
         }
     }
     @Published var location = LocationData() {
@@ -125,7 +132,7 @@ final class Store: ObservableObject {
         let events = LocationProcessor.process(&data, trips: &p.trips)
         location = data
         if p.trips != before { profile = p } else { rescheduleReminders() }
-        // After rescheduling (which clears pending notifications), tell the person about a trip just found.
+        // "Welcome back" for a trip just ended. A departure was already announced when `profile` was set.
         for e in events { NotificationScheduler.notifyNow(e) }
     }
 

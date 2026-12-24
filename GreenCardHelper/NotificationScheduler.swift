@@ -30,25 +30,46 @@ enum NotificationScheduler {
         }
     }
 
-    /// A one-off notice right after a trip is found from location (scheduled after `reschedule`, which clears pending ones).
+    /// "Welcome back", right after the app finds from location that a trip has ended. (A departure gets `notifyDeparture`,
+    /// sent by `Store` when the trip is saved, for trips found from location and typed in alike.)
     static func notifyNow(_ event: TripDetector.Event) {
-        let content = UNMutableNotificationContent()
-        let id: String
-        switch event {
-        case .departed(let t):
-            let by = Absence.returnBy180(departed: t.departed).formatted
-            content.title = String(localized: "You're outside the US")
-            content.body = String(localized: "Counting days abroad from \(t.departed.formatted). Come back by \(by) to stay at 180 days or fewer. Check the dates in Trips.")
-            id = "trip-departed-\(t.id)"
-        case .returned(let t):
-            let days = t.daysAbroad(today: .today())
-            content.title = String(localized: "Welcome back")
-            content.body = String(localized: "Trip saved: \(days) days abroad. Check the dates in Trips.")
-            id = "trip-returned-\(t.id)"
+        guard case .returned(let t) = event else { return }
+        let days = t.daysAbroad(today: .today())
+        deliverNow(id: "trip-returned-\(t.id)", title: String(localized: "Welcome back"),
+                   body: String(localized: "Trip saved: \(days) days abroad. Check the dates in Trips."))
+    }
+
+    /// Sent once when the person leaves the US (found from location, or a trip typed in that has started and has no return
+    /// date): how long this trip can last before it matters, and the days abroad left before physical presence is at risk.
+    static func notifyDeparture(_ p: Profile, trip: Trip) {
+        let n = DepartureNotice(p, trip: trip, today: .today())
+        deliverNow(id: "trip-departed-\(trip.id)", title: String(localized: "You've left the US"), body: departureText(n))
+    }
+
+    static func departureText(_ n: DepartureNotice) -> String {
+        let fine = n.fineUntil.formatted, year = n.underAYearUntil.formatted
+        var parts = [String(localized: "Under 6 months (back by \(fine)): fine. 6 months to a year (back by \(year)): may break continuous residence for citizenship. A year or more: needs a reentry permit (Form I-131) filed before leaving.")]
+        switch (n.daysLeftFiveYear, n.daysLeftThreeYear) {
+        case let (left5?, left3?):
+            parts.append(String(localized: "Days in the US for citizenship: at risk after about \(left5) more days abroad (913 in 5 years), or \(left3) on the 3-year path (548 in 3 years)."))
+        case let (left5?, nil):
+            parts.append(String(localized: "Days in the US for citizenship (913 in 5 years): at risk after about \(left5) more days abroad."))
+        case let (nil, left3?):
+            parts.append(String(localized: "Days in the US on the 3-year path (548 in 3 years): at risk after about \(left3) more days abroad."))
+        case (nil, nil):
+            break
         }
+        parts.append(String(localized: "Not legal advice."))
+        return parts.joined(separator: " ")
+    }
+
+    /// Delivered at once (no trigger), so rescheduling, which clears pending requests, can't cancel it.
+    private static func deliverNow(id: String, title: String, body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
         content.sound = .default
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
     }
 
     static func text(for r: PlannedReminder) -> (String, String) {

@@ -1,15 +1,25 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// Starts location monitoring at launch when it's on. iOS relaunches the app in the background for significant-change
 /// and visit events, and only delivers them to a location manager created during launch, so this can't wait for a view.
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // Lets notices sent while the app is open (such as "You've left the US" after adding a trip) show as banners.
+        UNUserNotificationCenter.current().delegate = self
         MainActor.assumeIsolated {
             let store = Store.shared
             if !store.isDemo && store.location.mode != .off { LocationMonitor.shared.apply(mode: store.location.mode) }
         }
         return true
+    }
+}
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list, .sound])
     }
 }
 
