@@ -27,6 +27,9 @@ struct Trip: Codable, Hashable, Identifiable {
     var departed: CivilDate
     var returned: CivilDate?
     var note: String = ""
+    /// True when the app found this trip from the phone's location (the dates are a best guess for the person to check);
+    /// nil for trips typed in. Optional so profiles saved before this field existed still load (MigrationTests).
+    var detected: Bool?
 
     /// Days spent outside the US. USCIS counts the day you leave and the day you come back as days *in* the US
     /// (Policy Manual, Vol. 12, Part D, Ch. 4), so a trip that leaves on the 1st and returns on the 3rd is 1 day abroad.
