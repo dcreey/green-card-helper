@@ -101,4 +101,74 @@ final class ReminderLocationTests: XCTestCase {
         NewPlaceRule.record(CoarsePlace(latitude: 43.04, longitude: -87.91), region: .unitedStates, on: d("2027-05-01"), watch: &w)
         XCTAssertLessThanOrEqual(ReminderPlanner.plan(p, today: d("2027-05-01"), places: w).count, ReminderPlanner.maxPending)
     }
+
+    // MARK: notice when leaving the US (DECISIONS #31)
+
+    func testDepartureNoticeDates() {
+        let t = Trip(departed: d("2027-01-05"), returned: nil)
+        var p = profile(); p.trips = [t]
+        let n = DepartureNotice(p, trip: t, today: d("2027-01-05"))
+        XCTAssertEqual(n.fineUntil, d("2027-07-04"))           // 180 days: still under 6 months
+        XCTAssertEqual(n.underAYearUntil, d("2028-01-04"))     // the day before the 1-year anniversary
+        XCTAssertNil(n.daysLeftThreeYear)                      // not married to a citizen
+    }
+
+    func testDepartureNoticeDaysLeftMatchesADirectCount() {
+        let past = Trip(departed: d("2023-03-01"), returned: d("2025-01-10"))      // about 680 days abroad
+        let now = Trip(departed: d("2027-01-05"), returned: nil)
+        var p = profile(); p.trips = [past, now]
+        let today = d("2027-01-15")
+        guard let left = DepartureNotice(p, trip: now, today: today).daysLeftFiveYear else { return XCTFail("expected a number") }
+        // Abroad for the days so far plus `left`, then back: still at least 913 days in the US in the 5 years before.
+        let total = now.daysAbroad(today: today) + left
+        func back(after days: Int) -> (CivilDate, [Trip]) {
+            var t = now; t.returned = now.departed.adding(days: days + 1); return (t.returned!, [past, t])
+        }
+        let (r, ok) = back(after: total)
+        XCTAssertGreaterThanOrEqual(presentDirect(ok, before: r, years: 5), 913)
+        let (r2, late) = back(after: total + 1)
+        XCTAssertLessThan(presentDirect(late, before: r2, years: 5), 913)
+        XCTAssertLessThan(left, 365)
+    }
+
+    func testDepartureNoticeWithoutEarlierTripsAndForSpouses() {
+        let now = Trip(departed: d("2027-01-05"), returned: nil)
+        var p = profile(); p.trips = [now]
+        // No earlier trips: about 913 days abroad (half of 5 years) less the 10 so far.
+        let five = DepartureNotice(p, trip: now, today: d("2027-01-15")).daysLeftFiveYear
+        XCTAssertNotNil(five)
+        XCTAssertTrue((890...915).contains(five ?? 0), "\(String(describing: five))")
+        p.marriedToCitizen = true
+        let three = DepartureNotice(p, trip: now, today: d("2027-01-15")).daysLeftThreeYear
+        XCTAssertTrue((520...550).contains(three ?? 0), "\(String(describing: three))")
+    }
+
+    func testDepartureNoticeNeverNegative() {
+        // Almost all of the last 5 years abroad already: nothing left.
+        let past = Trip(departed: d("2022-02-01"), returned: d("2026-12-01"))
+        let now = Trip(departed: d("2027-01-05"), returned: nil)
+        var p = profile(); p.trips = [past, now]
+        XCTAssertEqual(DepartureNotice(p, trip: now, today: d("2027-01-06")).daysLeftFiveYear, 0)
+    }
+
+    func testWhichTripsGetTheDepartureNotice() {
+        let today = d("2027-03-01")
+        let done = Trip(departed: d("2026-05-01"), returned: d("2026-05-20"))
+        let planned = Trip(departed: d("2027-06-01"), returned: nil)
+        var ongoing = Trip(departed: d("2027-02-25"), returned: nil)
+        // A trip that has started, with no return date, is new: notice.
+        XCTAssertEqual(DepartureNotice.newDepartures(before: [done, planned], after: [done, planned, ongoing], today: today).map(\.id), [ongoing.id])
+        // Editing it later (a note, the date): no second notice.
+        var edited = ongoing; edited.note = "Visit"; edited.departed = d("2027-02-24")
+        XCTAssertTrue(DepartureNotice.newDepartures(before: [ongoing], after: [edited], today: today).isEmpty)
+        // A finished trip changed to "I'm still abroad": notice.
+        ongoing.returned = d("2027-02-28")
+        var reopened = ongoing; reopened.returned = nil
+        XCTAssertEqual(DepartureNotice.newDepartures(before: [ongoing], after: [reopened], today: today).count, 1)
+        // A planned trip with no return date, or a finished one: no notice.
+        XCTAssertTrue(DepartureNotice.newDepartures(before: [], after: [planned, done], today: today).isEmpty)
+        // A planned trip the app found has started (location moved its departure to today or earlier): notice.
+        var started = planned; started.departed = today
+        XCTAssertEqual(DepartureNotice.newDepartures(before: [planned], after: [started], today: today).count, 1)
+    }
 }

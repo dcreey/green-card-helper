@@ -103,11 +103,12 @@ enum PresenceWatch {
     /// the US in the 5 (or 3) years before that day fall below the minimum plus `marginDays`: from then on, filing that day
     /// would be close to failing physical presence. Nil if it doesn't happen. Counted the USCIS way (departure and return
     /// days are days in the US). Fixed for a given trip, so the reminder fires once rather than every day.
-    static func lowDay(trips: [Trip], ongoing: Trip, path: NaturalizationPath) -> CivilDate? {
+    /// `margin` and `withinYears` default to the reminder's (30 days, 2 years); the departure notice uses 0 and 5.
+    static func lowDay(trips: [Trip], ongoing: Trip, path: NaturalizationPath, margin: Int = marginDays, withinYears: Int = 2) -> CivilDate? {
         let others = trips.filter { $0.id != ongoing.id }
-        let need = path.presenceRequired + marginDays
+        let need = path.presenceRequired + margin
         var x = ongoing.departed.adding(days: 1)
-        let stop = ongoing.departed.adding(years: 2)
+        let stop = ongoing.departed.adding(years: withinYears)
         while x <= stop {
             // The trip, still going on, counted as abroad through the day before x.
             var t = ongoing; t.returned = x
@@ -118,5 +119,43 @@ enum PresenceWatch {
             x = x.adding(days: 1)
         }
         return nil
+    }
+}
+
+/// What the notice sent when the person leaves the US says (DECISIONS #31). Pure data so it's unit-tested;
+/// `NotificationScheduler` writes the text.
+struct DepartureNotice: Equatable {
+    var trip: Trip
+    /// Back by this day (180 days or fewer, `Absence.returnBy180`): fine.
+    var fineUntil: CivilDate
+    /// Back by this day (under a year, `Absence.returnByOneYear`): after `fineUntil`, it may break continuous residence.
+    /// From the next day it's a year or more: a reentry permit should have been filed before leaving.
+    var underAYearUntil: CivilDate
+    /// About how many more days abroad, from today, until the days in the US in the 5 years before coming back would be
+    /// under 913 (`PresenceWatch.lowDay` with no margin). Nil if that doesn't happen within 5 years of leaving.
+    var daysLeftFiveYear: Int?
+    /// The same for 548 days in 3 years, only for someone married to a US citizen.
+    var daysLeftThreeYear: Int?
+
+    init(_ p: Profile, trip: Trip, today: CivilDate) {
+        self.trip = trip
+        fineUntil = Absence.returnBy180(departed: trip.departed)
+        underAYearUntil = Absence.returnByOneYear(departed: trip.departed)
+        func left(_ path: NaturalizationPath) -> Int? {
+            guard let low = PresenceWatch.lowDay(trips: p.trips, ongoing: trip, path: path, margin: 0, withinYears: 5) else { return nil }
+            // On `low` (abroad through the day before) the count is first under the minimum; the day before, abroad one day
+            // less, it's still met. So this trip can have `departed.days(to: low) - 2` days abroad.
+            return Swift.max(0, trip.departed.days(to: low) - 2 - trip.daysAbroad(today: today))
+        }
+        daysLeftFiveYear = left(.fiveYear)
+        daysLeftThreeYear = p.marriedToCitizen ? left(.threeYear) : nil
+    }
+
+    /// Trips that have started, have no return date, and didn't before this change (new, or just marked "still abroad",
+    /// or a planned trip the app found has started): each gets the notice once.
+    static func newDepartures(before: [Trip], after: [Trip], today: CivilDate) -> [Trip] {
+        func ongoing(_ t: Trip) -> Bool { t.returned == nil && t.departed <= today }
+        let wasOngoing = Set(before.filter(ongoing).map(\.id))
+        return after.filter { ongoing($0) && !wasOngoing.contains($0.id) }
     }
 }
