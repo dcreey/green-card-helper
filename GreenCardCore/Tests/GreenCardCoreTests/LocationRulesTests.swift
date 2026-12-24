@@ -78,6 +78,16 @@ final class TripDetectorTests: XCTestCase {
         XCTAssertNil(r.trips[0].detected)
     }
 
+    func testAdoptedPlannedTripBecomesOngoingWhileAbroad() {
+        // Planned two weeks, still away: the planned return date no longer applies, so the long-trip warnings do.
+        let planned = Trip(departed: d("2027-07-10"), returned: d("2027-07-24"), note: "Planned vacation")
+        var p = Profile(cardType: .tenYear, residentSince: d("2020-01-15"), cardExpires: d("2030-01-15"))
+        p.trips = TripDetector.run([us("2027-07-09"), abroad("2027-07-10")], trips: [planned]).trips
+        XCTAssertNil(p.trips[0].returned)
+        let plan = ReminderPlanner.plan(p, today: d("2027-08-01"))
+        XCTAssertTrue(plan.contains { $0.kind == .trip150 && $0.fireOn == d("2027-12-07") })
+    }
+
     func testDeletedOpenTripIsNotRecreatedUntilBackHome() {
         var r = TripDetector.run([us("2027-03-01"), abroad("2027-03-02")])
         r.trips.removeAll()     // the person deleted it
@@ -197,6 +207,19 @@ final class NewPlaceRuleTests: XCTestCase {
         XCTAssertNotNil(NewPlaceRule.question(w, today: d("2027-07-05")))
     }
 
+    func testOpenAppModeNeedsASightingOnDayFive() {
+        var w = watch()
+        NewPlaceRule.record(milwaukee, region: .unitedStates, on: d("2027-05-01"), watch: &w)
+        // Only one reading, on day 1: with background location that's enough, without it the person may have left.
+        XCTAssertNotNil(NewPlaceRule.question(w, today: d("2027-05-06")))
+        XCTAssertNil(NewPlaceRule.question(w, today: d("2027-05-06"), needsSighting: true))
+        NewPlaceRule.record(milwaukee, region: .unitedStates, on: d("2027-05-04"), watch: &w)
+        XCTAssertNil(NewPlaceRule.question(w, today: d("2027-05-06"), needsSighting: true))
+        NewPlaceRule.record(milwaukee, region: .unitedStates, on: d("2027-05-05"), watch: &w)
+        XCTAssertEqual(w.stay?.lastSeen, d("2027-05-05"))
+        XCTAssertNotNil(NewPlaceRule.question(w, today: d("2027-05-05"), needsSighting: true))
+    }
+
     func testAskLaterWaitsThreeDays() {
         var w = watch()
         NewPlaceRule.record(milwaukee, region: .unitedStates, on: d("2027-05-01"), watch: &w)
@@ -251,6 +274,27 @@ final class LocationProcessorTests: XCTestCase {
         _ = LocationProcessor.process(&data, trips: &trips)
         XCTAssertEqual(data.places.home, milwaukee)
         XCTAssertFalse(data.setHomeOnNextFix)
+    }
+
+    func testLateOlderReadingsAreIgnored() {
+        // Home at 18:00, then a visit's departure stamped 09:00 abroad that day is delivered late: no trip.
+        let morning = Date(timeIntervalSince1970: 1_809_000_000), evening = morning.addingTimeInterval(9 * 3600)
+        var data = LocationData(mode: .background)
+        data.travel = TravelState(lastUSDay: d("2027-05-01"), confirmed: .unitedStates)
+        var trips: [Trip] = []
+        data.queue = [QueuedFix(day: d("2027-05-10"), region: .unitedStates, nearBorder: false, place: chicago, at: evening)]
+        _ = LocationProcessor.process(&data, trips: &trips)
+        data.queue = [QueuedFix(day: d("2027-05-10"), region: .abroad, nearBorder: false, place: nil, at: morning)]
+        XCTAssertTrue(LocationProcessor.process(&data, trips: &trips).isEmpty)
+        XCTAssertTrue(trips.isEmpty)
+        // In one batch, readings are applied oldest first: abroad 09:00, home 18:00 → a same-day trip, dropped.
+        var data2 = LocationData(mode: .background)
+        data2.travel = TravelState(lastUSDay: d("2027-05-09"), confirmed: .unitedStates)
+        data2.queue = [QueuedFix(day: d("2027-05-10"), region: .unitedStates, nearBorder: false, place: chicago, at: evening),
+                       QueuedFix(day: d("2027-05-10"), region: .abroad, nearBorder: false, place: nil, at: morning)]
+        _ = LocationProcessor.process(&data2, trips: &trips)
+        XCTAssertEqual(data2.travel.confirmed, .unitedStates)
+        XCTAssertEqual(trips.first?.returned, d("2027-05-10"))
     }
 
     func testDeleteHistoryKeepsModeAndTypedTrips() {

@@ -62,7 +62,7 @@ final class LocationMonitor: NSObject, ObservableObject, CLLocationManagerDelega
         // The day is fixed now, in the zone the phone is in now (see LocationFix).
         let day = CivilDate(date, in: .current)
         let place = c.region == .unitedStates ? CoarsePlace(latitude: latitude, longitude: longitude) : nil
-        Store.shared.receive(QueuedFix(day: day, region: c.region, nearBorder: c.nearBorder, place: place))
+        Store.shared.receive(QueuedFix(day: day, region: c.region, nearBorder: c.nearBorder, place: place, at: date))
     }
 
     // MARK: CLLocationManagerDelegate (called on the main thread: the manager was created there)

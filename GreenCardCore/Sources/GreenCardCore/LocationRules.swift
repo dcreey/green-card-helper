@@ -34,6 +34,9 @@ struct TravelState: Codable, Hashable {
     var pendingDay: CivilDate?
     /// The trip being tracked while abroad (detected, or a typed/planned one that matched).
     var openTripID: UUID?
+    /// Time of the newest reading applied. Older readings that arrive later (a visit's departure is reported late, a
+    /// cached location at launch) are ignored, so they can't reopen a trip that already ended.
+    var lastFixAt: Date?
 }
 
 /// Turns location readings into trips.
@@ -95,6 +98,9 @@ enum TripDetector {
             }) {
                 var t = trips[i]
                 if t.departed > firstDay { t.departed = departed }
+                // The person is abroad now: the planned return date is replaced by the real one when they're back, and
+                // until then the trip counts as ongoing (return-by dates, 150/170/335/355-day reminders).
+                t.returned = nil
                 trips[i] = t
                 state.openTripID = t.id
                 return .departed(t)
@@ -141,6 +147,8 @@ struct PlaceWatch: Codable, Hashable {
         var place: CoarsePlace
         /// First day seen there.
         var arrived: CivilDate
+        /// Last day a reading put the phone there (nil in data saved before this field existed: treated as `arrived`).
+        var lastSeen: CivilDate?
         /// The person answered "No" or "Ask me later" for this stay.
         var answered: Bool = false
         var snoozedUntil: CivilDate?
@@ -168,8 +176,11 @@ enum NewPlaceRule {
         guard region == .unitedStates else { w.stay = nil; return false }
         guard let home = w.home else { return false }
         if place.distanceKm(to: home) <= awayKm { w.stay = nil; return false }
-        if let s = w.stay, place.distanceKm(to: s.place) <= sameStayKm { return false }
-        w.stay = PlaceWatch.Stay(place: place, arrived: day)
+        if let s = w.stay, place.distanceKm(to: s.place) <= sameStayKm {
+            w.stay?.lastSeen = Swift.max(s.lastSeen ?? s.arrived, day)
+            return false
+        }
+        w.stay = PlaceWatch.Stay(place: place, arrived: day, lastSeen: day)
         return true
     }
 
@@ -185,8 +196,12 @@ enum NewPlaceRule {
     }
 
     /// The stay to ask "Have you moved?" about today, if any.
-    static func question(_ w: PlaceWatch, today: CivilDate) -> PlaceWatch.Stay? {
+    ///
+    /// With background location, a trip away from the place would have sent a reading, so elapsed days are enough. With
+    /// readings only when the app is opened (`needsSighting`), a reading must show the phone still there on day 5 or later.
+    static func question(_ w: PlaceWatch, today: CivilDate, needsSighting: Bool = false) -> PlaceWatch.Stay? {
         guard let s = w.stay, !s.answered, !isDeclined(s.place, w), daysAtStay(w, today: today) >= minDays else { return nil }
+        if needsSighting && (s.lastSeen ?? s.arrived) < s.arrived.adding(days: minDays - 1) { return nil }
         if let snooze = s.snoozedUntil, today < snooze { return nil }
         return s
     }
@@ -236,6 +251,8 @@ struct QueuedFix: Codable, Hashable {
     var region: PlaceRegion
     var nearBorder: Bool
     var place: CoarsePlace?
+    /// When the reading was taken (nil in tests and in queues saved before this field existed).
+    var at: Date?
 }
 
 /// Everything location-related the app keeps, in its own file so "Delete location history" is one step.
@@ -252,7 +269,18 @@ enum LocationProcessor {
     /// Applies queued readings in order: trips first, then the home area and the new-place check. Returns trip events.
     static func process(_ data: inout LocationData, trips: inout [Trip]) -> [TripDetector.Event] {
         var events: [TripDetector.Event] = []
-        for q in data.queue {
+        // Oldest first; drop readings older than one already applied (see TravelState.lastFixAt).
+        let ordered = data.queue.enumerated().sorted { a, b in
+            switch (a.element.at, b.element.at) {
+            case let (x?, y?) where x != y: return x < y
+            default: return a.offset < b.offset
+            }
+        }.map(\.element)
+        for q in ordered {
+            if let at = q.at {
+                if let last = data.travel.lastFixAt, at <= last { continue }
+                data.travel.lastFixAt = at
+            }
             if let e = TripDetector.apply(LocationFix(day: q.day, region: q.region, nearBorder: q.nearBorder), state: &data.travel, trips: &trips) {
                 events.append(e)
             }

@@ -59,21 +59,25 @@ final class Store: ObservableObject {
 
     var today: CivilDate { .today() }
 
+    /// Location first: setting `profile` reschedules reminders, which needs the places.
+    /// A file counts as unreadable only while the phone is locked; one that is unlocked but can't be decoded is
+    /// treated as missing, as before (the person sets up again).
     private func loadFiles() {
-        if FileManager.default.fileExists(atPath: fileURL.path) {
-            if let data = try? Data(contentsOf: fileURL), let p = try? JSONDecoder().decode(Profile.self, from: data) {
-                profileUnreadable = false
-                profile = p
-            } else {
-                profileUnreadable = true
-            }
-        }
+        let locked = !UIApplication.shared.isProtectedDataAvailable
         if FileManager.default.fileExists(atPath: locationURL.path) {
             if let data = try? Data(contentsOf: locationURL), let l = try? JSONDecoder().decode(LocationData.self, from: data) {
                 locationUnreadable = false
                 location = l
             } else {
-                locationUnreadable = true
+                locationUnreadable = locked
+            }
+        }
+        if FileManager.default.fileExists(atPath: fileURL.path) {
+            if let data = try? Data(contentsOf: fileURL), let p = try? JSONDecoder().decode(Profile.self, from: data) {
+                profileUnreadable = false
+                profile = p
+            } else {
+                profileUnreadable = locked
             }
         }
     }
@@ -100,7 +104,8 @@ final class Store: ObservableObject {
 
     func rescheduleReminders() {
         guard !isDemo else { return }
-        NotificationScheduler.reschedule(for: profile, places: location.mode == .off ? nil : location.places)
+        // Timed "Have you moved?" reminders only with background location: without it the app can't tell the person left.
+        NotificationScheduler.reschedule(for: profile, places: location.mode == .background ? location.places : nil)
     }
 
     // MARK: location
@@ -126,7 +131,7 @@ final class Store: ObservableObject {
 
     var movedQuestion: PlaceWatch.Stay? {
         guard location.mode != .off else { return nil }
-        return NewPlaceRule.question(location.places, today: today)
+        return NewPlaceRule.question(location.places, today: today, needsSighting: location.mode == .whenInUse)
     }
 
     func setLocationMode(_ mode: LocationMode) {
