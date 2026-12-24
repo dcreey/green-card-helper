@@ -130,41 +130,16 @@ enum NaturalizationCalculator {
         let n = path.years
         let anniversary = p.residentSince.adding(years: n)
         let early = anniversary.adding(days: -90)
-        var earliest = early
-        var factor = LimitingFactor.earlyFilingWindow
-
-        if path == .threeYear {
-            guard p.marriedToCitizen, let married = p.marriedSince else { return nil }
-            let m = married.adding(years: 3)
-            if m > earliest { earliest = m; factor = .marriage }
-            if let sc = p.spouseCitizenSince {
-                let s = sc.adding(years: 3)
-                if s > earliest { earliest = s; factor = .spouseCitizenship }
-            }
-        }
-
-        // Trips that count: those with days abroad after permanent residence began.
-        let trips = p.trips.filter { t in (t.returned ?? today) > p.residentSince }
-        var withoutPresumption: CivilDate?
-        var abroadNow = false
-        for t in trips {
-            if t.returned == nil && t.departed <= today { abroadNow = true }
-            guard Absence.level(t, today: today) == .oneYearOrMore else { continue }
-            let back = t.returned ?? today.adding(days: 1)
-            let a = path.afterLongAbsenceWithPresumption, s = path.afterLongAbsenceSafe
-            let afterBreak = back.adding(years: a.years).adding(months: a.months).adding(days: a.days)
-            let safe = back.adding(years: s.years).adding(months: s.months).adding(days: s.days)
-            if afterBreak > earliest { earliest = afterBreak; factor = .longAbsence }
-            withoutPresumption = Swift.max(withoutPresumption ?? safe, safe)
-        }
+        if path == .threeYear, p.marriedSince == nil { return nil }
+        guard let before = beforePresence(p, path: path, today: today) else { return nil }
+        var earliest = before.date
+        var factor = before.factor
+        var withoutPresumption = before.withoutPresumption
+        let trips = countedTrips(p, today: today)
+        let abroadNow = trips.contains { $0.returned == nil && $0.departed <= today }
 
         let counter = AbroadCounter(trips: trips, today: today)
-        func presence(filingOn f: CivilDate) -> Int {
-            let start = Swift.max(f.adding(years: -n), p.residentSince)
-            let end = f.adding(days: -1)
-            guard start <= end else { return 0 }
-            return start.days(to: end) + 1 - counter.daysAbroad(from: start, to: end)
-        }
+        func presence(filingOn f: CivilDate) -> Int { daysPresent(p, counter: counter, path: path, filingOn: f) }
         var present = presence(filingOn: earliest)
         var guardDays = 0
         while present < path.presenceRequired && guardDays < 366 * 12 {
@@ -198,6 +173,52 @@ enum NaturalizationCalculator {
         return NaturalizationResult(path: path, anniversary: anniversary, earlyFilingDate: early, earliestFiling: earliest,
                                     limitingFactor: factor, dateWithoutPresumption: withoutPresumption,
                                     presenceRequired: path.presenceRequired, presenceAtEarliest: present, warnings: warnings)
+    }
+
+    /// Trips that count: those with days abroad after permanent residence began.
+    static func countedTrips(_ p: Profile, today: CivilDate) -> [Trip] {
+        p.trips.filter { t in (t.returned ?? today) > p.residentSince }
+    }
+
+    /// Days in the US that count toward physical presence when filing on `f`: the N years before `f`, but only from the
+    /// resident-since date (DECISIONS #7), less the days abroad in `counter`.
+    static func daysPresent(_ p: Profile, counter: AbroadCounter, path: NaturalizationPath, filingOn f: CivilDate) -> Int {
+        let start = Swift.max(f.adding(years: -path.years), p.residentSince)
+        let end = f.adding(days: -1)
+        guard start <= end else { return 0 }
+        return start.days(to: end) + 1 - counter.daysAbroad(from: start, to: end)
+    }
+
+    /// Steps 1–3 of `compute`: the earliest date before the physical-presence step (the early filing window; on the
+    /// 3-year path the marriage and spouse's-citizenship dates where known; trips of a year or more). Trips with the id
+    /// `excluding` are left out (`PresenceWatch` varies the length of the ongoing trip itself). Nil on the 3-year path
+    /// without a citizen spouse.
+    static func beforePresence(_ p: Profile, path: NaturalizationPath, today: CivilDate, excluding: UUID? = nil)
+        -> (date: CivilDate, factor: LimitingFactor, withoutPresumption: CivilDate?)? {
+        var earliest = p.residentSince.adding(years: path.years).adding(days: -90)
+        var factor = LimitingFactor.earlyFilingWindow
+        if path == .threeYear {
+            guard p.marriedToCitizen else { return nil }
+            if let married = p.marriedSince {
+                let m = married.adding(years: 3)
+                if m > earliest { earliest = m; factor = .marriage }
+            }
+            if let sc = p.spouseCitizenSince {
+                let s = sc.adding(years: 3)
+                if s > earliest { earliest = s; factor = .spouseCitizenship }
+            }
+        }
+        var withoutPresumption: CivilDate?
+        for t in countedTrips(p, today: today) where t.id != excluding {
+            guard Absence.level(t, today: today) == .oneYearOrMore else { continue }
+            let back = t.returned ?? today.adding(days: 1)
+            let a = path.afterLongAbsenceWithPresumption, s = path.afterLongAbsenceSafe
+            let afterBreak = back.adding(years: a.years).adding(months: a.months).adding(days: a.days)
+            let safe = back.adding(years: s.years).adding(months: s.months).adding(days: s.days)
+            if afterBreak > earliest { earliest = afterBreak; factor = .longAbsence }
+            withoutPresumption = Swift.max(withoutPresumption ?? safe, safe)
+        }
+        return (earliest, factor, withoutPresumption)
     }
 
     /// The paths that apply, earliest first.

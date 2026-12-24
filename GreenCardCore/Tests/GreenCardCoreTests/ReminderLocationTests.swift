@@ -5,6 +5,7 @@ private func d(_ s: String) -> CivilDate { CivilDate(iso: s)! }
 
 final class ReminderLocationTests: XCTestCase {
     func profile() -> Profile { Profile(cardType: .tenYear, residentSince: d("2020-01-15"), cardExpires: d("2030-01-15")) }
+    func withTrips(_ t: [Trip]) -> Profile { var p = profile(); p.trips = t; return p }
 
     func testAddressReminderRepeatsUntilReported() {
         var p = profile()
@@ -47,9 +48,10 @@ final class ReminderLocationTests: XCTestCase {
         XCTAssertTrue(plan.contains(PlannedReminder(kind: .trip335, fireOn: d("2027-12-11"), about: d("2028-01-09"))))
     }
 
-    /// Days in the US in the 5 years before `x`, counted directly day by day (independent of AbroadCounter).
-    private func presentDirect(_ trips: [Trip], before x: CivilDate, years: Int) -> Int {
-        var n = 0, day = x.adding(years: -years)
+    /// Days in the US in the `years` years before filing on `x`, only from `residentSince` on (DECISIONS #7), counted
+    /// directly day by day (independent of AbroadCounter and the calculator).
+    private func presentDirect(_ trips: [Trip], fileOn x: CivilDate, years: Int, residentSince: CivilDate = CivilDate(1900, 1, 1)) -> Int {
+        var n = 0, day = Swift.max(x.adding(years: -years), residentSince)
         while day < x {
             let abroad = trips.contains { t in
                 let first = t.departed.adding(days: 1), last = (t.returned ?? CivilDate(9999, 1, 1)).adding(days: -1)
@@ -61,22 +63,58 @@ final class ReminderLocationTests: XCTestCase {
         return n
     }
 
+    /// Checks `left` against a direct count: staying `left` more days after `today` and filing on the later of `base` and
+    /// the day back still gives `need` days in the US; one more day doesn't.
+    private func checkDaysLeft(_ left: Int, others: [Trip], trip: Trip, today: CivilDate, base: CivilDate, years: Int, need: Int,
+                               residentSince: CivilDate, file: StaticString = #filePath, line: UInt = #line) {
+        func count(back: CivilDate) -> Int {
+            var t = trip; t.returned = back
+            return presentDirect(others + [t], fileOn: Swift.max(base, back), years: years, residentSince: residentSince)
+        }
+        let back = today.adding(days: left + 1)       // abroad through today + left
+        XCTAssertGreaterThanOrEqual(count(back: back), need, file: file, line: line)
+        XCTAssertLessThan(count(back: back.adding(days: 1)), need, file: file, line: line)
+    }
+
+    // A past trip just under a year (no break in continuous residence), about 350 days abroad.
+    let pastTrip = Trip(departed: d("2024-02-01"), returned: d("2025-01-20"))
+
     func testPresenceLowDayMatchesADirectCount() {
-        let past = Trip(departed: d("2023-03-01"), returned: d("2025-01-10"))      // about 680 days abroad
         let now = Trip(departed: d("2027-01-05"), returned: nil)
-        guard let low = PresenceWatch.lowDay(trips: [past, now], ongoing: now, path: .fiveYear) else { return XCTFail("expected a day") }
-        func trips(endingBefore x: CivilDate) -> [Trip] { var t = now; t.returned = x; return [past, t] }
-        XCTAssertLessThan(presentDirect(trips(endingBefore: low), before: low, years: 5), 913 + 30)
+        // Resident since 2020: the early filing date is past, so the person files on the day they come back.
+        guard let low = PresenceWatch.lowDay(withTrips([pastTrip, now]), ongoing: now, path: .fiveYear, today: now.departed)
+        else { return XCTFail("expected a day") }
+        func trips(back x: CivilDate) -> [Trip] { var t = now; t.returned = x; return [pastTrip, t] }
+        XCTAssertLessThan(presentDirect(trips(back: low), fileOn: low, years: 5), 913 + 30)
         let dayBefore = low.adding(days: -1)
-        XCTAssertGreaterThanOrEqual(presentDirect(trips(endingBefore: dayBefore), before: dayBefore, years: 5), 913 + 30)
+        XCTAssertGreaterThanOrEqual(presentDirect(trips(back: dayBefore), fileOn: dayBefore, years: 5), 913 + 30)
         XCTAssertGreaterThan(low, now.departed)
+    }
+
+    func testPresenceReminderCountsOnlyFromResidentSince() {
+        // Resident since 2026-01-15, one trip of about 11 months, leaving again 2027-02-01. Earliest filing 2030-10-17.
+        let past = Trip(departed: d("2026-02-01"), returned: d("2027-01-10"))
+        let now = Trip(departed: d("2027-02-01"), returned: nil)
+        var p = Profile(cardType: .tenYear, residentSince: d("2026-01-15"), cardExpires: d("2036-01-15"))
+        p.trips = [past, now]
+        guard let low = PresenceWatch.lowDay(p, ongoing: now, path: .fiveYear, today: d("2027-02-02"))
+        else { return XCTFail("expected a day") }
+        func count(back x: CivilDate, from rs: CivilDate) -> Int {
+            var t = now; t.returned = x
+            return presentDirect([past, t], fileOn: Swift.max(d("2030-10-17"), x), years: 5, residentSince: rs)
+        }
+        XCTAssertLessThan(count(back: low, from: p.residentSince), 913 + 30)
+        XCTAssertGreaterThanOrEqual(count(back: low.adding(days: -1), from: p.residentSince), 913 + 30)
+        // Counting days before the green card as days in the US (the old mistake) would still show plenty on that day.
+        XCTAssertGreaterThanOrEqual(count(back: low, from: CivilDate(1900, 1, 1)), 913 + 30)
+        XCTAssertTrue(ReminderPlanner.plan(p, today: d("2027-02-02")).contains(PlannedReminder(kind: .presenceLow5, fireOn: low)))
     }
 
     func testPresenceReminderOnlyWhenItMatters() {
         var p = profile()
         p.trips = [Trip(departed: d("2027-01-05"), returned: nil)]
         // No earlier trips: a single trip would pass the 1-year line long before presence gets low.
-        XCTAssertNil(PresenceWatch.lowDay(trips: p.trips, ongoing: p.trips[0], path: .fiveYear))
+        XCTAssertNil(PresenceWatch.lowDay(p, ongoing: p.trips[0], path: .fiveYear, today: d("2027-01-06")))
         XCTAssertFalse(ReminderPlanner.plan(p, today: d("2027-01-06")).contains { $0.kind == .presenceLow5 })
         // With a long earlier trip, it's planned; the 3-year one only for spouses of citizens.
         p.trips.append(Trip(departed: d("2023-03-01"), returned: d("2025-01-10")))
@@ -88,9 +126,10 @@ final class ReminderLocationTests: XCTestCase {
     func testPresenceThreeYearPath() {
         let past = Trip(departed: d("2025-01-01"), returned: d("2025-12-01"))
         let now = Trip(departed: d("2026-06-01"), returned: nil)
-        guard let low = PresenceWatch.lowDay(trips: [past, now], ongoing: now, path: .threeYear) else { return XCTFail("expected a day") }
+        var married = withTrips([past, now]); married.marriedToCitizen = true; married.marriedSince = d("2019-01-01")
+        guard let low = PresenceWatch.lowDay(married, ongoing: now, path: .threeYear, today: now.departed) else { return XCTFail("expected a day") }
         var t = now; t.returned = low
-        XCTAssertLessThan(presentDirect([past, t], before: low, years: 3), 548 + 30)
+        XCTAssertLessThan(presentDirect([past, t], fileOn: low, years: 3), 548 + 30)
     }
 
     func testCapStillHolds() {
@@ -114,41 +153,98 @@ final class ReminderLocationTests: XCTestCase {
     }
 
     func testDepartureNoticeDaysLeftMatchesADirectCount() {
-        let past = Trip(departed: d("2023-03-01"), returned: d("2025-01-10"))      // about 680 days abroad
         let now = Trip(departed: d("2027-01-05"), returned: nil)
-        var p = profile(); p.trips = [past, now]
+        let p = withTrips([pastTrip, now])
         let today = d("2027-01-15")
-        guard let left = DepartureNotice(p, trip: now, today: today).daysLeftFiveYear else { return XCTFail("expected a number") }
-        // Abroad for the days so far plus `left`, then back: still at least 913 days in the US in the 5 years before.
-        let total = now.daysAbroad(today: today) + left
-        func back(after days: Int) -> (CivilDate, [Trip]) {
-            var t = now; t.returned = now.departed.adding(days: days + 1); return (t.returned!, [past, t])
-        }
-        let (r, ok) = back(after: total)
-        XCTAssertGreaterThanOrEqual(presentDirect(ok, before: r, years: 5), 913)
-        let (r2, late) = back(after: total + 1)
-        XCTAssertLessThan(presentDirect(late, before: r2, years: 5), 913)
-        XCTAssertLessThan(left, 365)
+        guard let five = DepartureNotice(p, trip: now, today: today).fiveYear else { return XCTFail("expected a number") }
+        checkDaysLeft(five.daysLeft, others: [pastTrip], trip: now, today: today, base: d("2024-10-17"), years: 5, need: 913,
+                      residentSince: p.residentSince)
+        XCTAssertNil(five.enoughFrom)
+        XCTAssertEqual(five.fileOn, today.adding(days: five.daysLeft + 1))   // early filing date past: file on coming back
     }
 
-    func testDepartureNoticeWithoutEarlierTripsAndForSpouses() {
+    func testDepartureNoticeResidentLongAgoWithoutEarlierTrips() {
+        // Resident since 2020, no trips: the early filing date (2024-10-17) is long past and the whole 5 years before
+        // coming back are after the resident-since date, so about 913 days (half of 5 years) less the 10 so far is right.
         let now = Trip(departed: d("2027-01-05"), returned: nil)
-        var p = profile(); p.trips = [now]
-        // No earlier trips: about 913 days abroad (half of 5 years) less the 10 so far.
-        let five = DepartureNotice(p, trip: now, today: d("2027-01-15")).daysLeftFiveYear
-        XCTAssertNotNil(five)
-        XCTAssertTrue((890...915).contains(five ?? 0), "\(String(describing: five))")
+        var p = withTrips([now])
+        let today = d("2027-01-15")
+        let five = DepartureNotice(p, trip: now, today: today).daysLeftFiveYear
+        XCTAssertEqual(five, 903)
+        checkDaysLeft(five ?? 0, others: [], trip: now, today: today, base: d("2024-10-17"), years: 5, need: 913, residentSince: p.residentSince)
+        // Married to a citizen but no marriage date: the 3-year path still counts from the green card.
         p.marriedToCitizen = true
-        let three = DepartureNotice(p, trip: now, today: d("2027-01-15")).daysLeftThreeYear
-        XCTAssertTrue((520...550).contains(three ?? 0), "\(String(describing: three))")
+        let three = DepartureNotice(p, trip: now, today: today).daysLeftThreeYear
+        XCTAssertEqual(three, 538)
+        checkDaysLeft(three ?? 0, others: [], trip: now, today: today, base: d("2022-10-17"), years: 3, need: 548, residentSince: p.residentSince)
     }
 
-    func testDepartureNoticeNeverNegative() {
-        // Almost all of the last 5 years abroad already: nothing left.
-        let past = Trip(departed: d("2022-02-01"), returned: d("2026-12-01"))
+    func testDepartureNoticeResidentTwoYearsNoTrips() {
+        // The reported bug: resident 2 years, no trips. It used to say about 903 days (counting 3 years before the green
+        // card as days in the US). Only days from 2025-01-15 count, and the earliest filing date is 2029-10-17.
         let now = Trip(departed: d("2027-01-05"), returned: nil)
-        var p = profile(); p.trips = [past, now]
-        XCTAssertEqual(DepartureNotice(p, trip: now, today: d("2027-01-06")).daysLeftFiveYear, 0)
+        var p = Profile(cardType: .tenYear, residentSince: d("2025-01-15"), cardExpires: d("2035-01-15"))
+        p.trips = [now]
+        let today = d("2027-01-15")
+        guard let five = DepartureNotice(p, trip: now, today: today).fiveYear else { return XCTFail("expected a number") }
+        XCTAssertEqual(five.daysLeft, 813)   // was about 903
+        XCTAssertEqual(five.fileOn, d("2029-10-17"))
+        checkDaysLeft(five.daysLeft, others: [], trip: now, today: today, base: d("2029-10-17"), years: 5, need: 913,
+                      residentSince: p.residentSince)
+    }
+
+    func testDepartureNoticeFourAndAHalfYearsWith300DaysAbroad() {
+        let earlier = [Trip(departed: d("2023-03-01"), returned: d("2023-07-29")),   // 149 days abroad
+                       Trip(departed: d("2024-05-01"), returned: d("2024-09-30")),   // 151
+                       Trip(departed: d("2027-01-05"), returned: nil)]
+        let others = Array(earlier.prefix(2)), now = earlier[2]
+        XCTAssertEqual(others.map { $0.daysAbroad(today: d("2027-01-15")) }.reduce(0, +), 300)
+        var p = Profile(cardType: .tenYear, residentSince: d("2022-07-15"), cardExpires: d("2032-07-15"))
+        p.trips = earlier
+        let today = d("2027-01-15")
+        guard let five = DepartureNotice(p, trip: now, today: today).fiveYear else { return XCTFail("expected a number") }
+        XCTAssertEqual(five.daysLeft, 753)
+        checkDaysLeft(five.daysLeft, others: others, trip: now, today: today, base: d("2027-04-16"), years: 5, need: 913,
+                      residentSince: p.residentSince)
+    }
+
+    func testDepartureNoticeMarriedThreeYearPath() {
+        // Resident since 2025-10-01, married to a citizen since 2023: the 3 years before coming back reach before the green
+        // card, and those days don't count. Earliest filing on the 3-year path: 2028-07-03.
+        let now = Trip(departed: d("2027-01-05"), returned: nil)
+        var p = Profile(cardType: .tenYear, residentSince: d("2025-10-01"), cardExpires: d("2035-10-01"))
+        p.trips = [now]; p.marriedToCitizen = true; p.marriedSince = d("2023-06-01")
+        let today = d("2027-01-15")
+        let n = DepartureNotice(p, trip: now, today: today)
+        guard let three = n.threeYear else { return XCTFail("expected a number") }
+        XCTAssertEqual(three.daysLeft, 448)
+        XCTAssertEqual(three.fileOn, d("2028-07-03"))
+        checkDaysLeft(three.daysLeft, others: [], trip: now, today: today, base: d("2028-07-03"), years: 3, need: 548,
+                      residentSince: p.residentSince)
+        XCTAssertNotNil(n.fiveYear)
+        // Without a citizen spouse: no 3-year number.
+        p.marriedToCitizen = false
+        XCTAssertNil(DepartureNotice(p, trip: now, today: today).threeYear)
+    }
+
+    func testDepartureNoticeWhenShortEvenComingBackNow() {
+        // Three trips of almost a year since becoming a resident: even back tomorrow, too few days by the early filing date
+        // (2027-10-03). The notice gives the date there would be enough instead of a number.
+        let others = [Trip(departed: d("2023-02-01"), returned: d("2024-01-20")),
+                      Trip(departed: d("2024-02-01"), returned: d("2025-01-20")),
+                      Trip(departed: d("2025-02-01"), returned: d("2026-01-20"))]
+        let now = Trip(departed: d("2026-06-01"), returned: nil)
+        var p = Profile(cardType: .tenYear, residentSince: d("2023-01-01"), cardExpires: d("2033-01-01"))
+        p.trips = others + [now]
+        let today = d("2026-06-02")
+        guard let five = DepartureNotice(p, trip: now, today: today).fiveYear, let from = five.enoughFrom
+        else { return XCTFail("expected a date") }
+        XCTAssertEqual(five.daysLeft, 0)
+        XCTAssertEqual(five.fileOn, d("2027-10-03"))
+        var back = now; back.returned = today.adding(days: 1)
+        XCTAssertGreaterThanOrEqual(presentDirect(others + [back], fileOn: from, years: 5, residentSince: p.residentSince), 913)
+        XCTAssertLessThan(presentDirect(others + [back], fileOn: from.adding(days: -1), years: 5, residentSince: p.residentSince), 913)
+        XCTAssertEqual(from, d("2028-06-26"))
     }
 
     func testWhichTripsGetTheDepartureNotice() {

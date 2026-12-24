@@ -48,18 +48,27 @@ enum NotificationScheduler {
     static func departureText(_ n: DepartureNotice) -> String {
         let fine = n.fineUntil.formatted, year = n.underAYearUntil.formatted
         var parts = [String(localized: "Under 6 months (back by \(fine)): fine. 6 months to a year (back by \(year)): may break continuous residence for citizenship. A year or more needs a reentry permit (Form I-131) filed before you left; without one, be back by \(year).")]
-        switch (n.daysLeftFiveYear, n.daysLeftThreeYear) {
-        case let (left5?, left3?):
-            parts.append(String(localized: "Days in the US for citizenship: at risk after about \(left5) more days abroad (913 in 5 years), or \(left3) on the 3-year path (548 in 3 years)."))
-        case let (left5?, nil):
-            parts.append(String(localized: "Days in the US for citizenship (913 in 5 years): at risk after about \(left5) more days abroad."))
-        case let (nil, left3?):
-            parts.append(String(localized: "Days in the US on the 3-year path (548 in 3 years): at risk after about \(left3) more days abroad."))
-        case (nil, nil):
-            break
-        }
+        if let o = n.fiveYear { parts.append(presenceText(o, path: .fiveYear)) }
+        if let o = n.threeYear { parts.append(presenceText(o, path: .threeYear)) }
         parts.append(String(localized: "Not legal advice."))
         return parts.joined(separator: " ")
+    }
+
+    /// Physical presence in the departure notice (DECISIONS #32): an approximate number, and what it assumes.
+    static func presenceText(_ o: PresenceOutlook, path: NaturalizationPath) -> String {
+        let file = o.fileOn.formatted, left = o.daysLeft
+        switch (path, o.enoughFrom) {
+        case (.fiveYear, nil):
+            return String(localized: "Days in the US for citizenship (913 in 5 years): about \(left) more days abroad would still leave enough to apply on \(file), if you apply as early as allowed and take no other trips.")
+        case (.fiveYear, let from?):
+            let enough = from.formatted
+            return String(localized: "Days in the US for citizenship (913 in 5 years): too few to apply on \(file) even if you come back now; enough from about \(enough), if you take no other trips.")
+        case (.threeYear, nil):
+            return String(localized: "On the 3-year path (548 in 3 years): about \(left) more days abroad would still leave enough to apply on \(file), if you apply as early as allowed and take no other trips.")
+        case (.threeYear, let from?):
+            let enough = from.formatted
+            return String(localized: "On the 3-year path (548 in 3 years): too few to apply on \(file) even if you come back now; enough from about \(enough), if you take no other trips.")
+        }
     }
 
     /// Delivered at once (no trigger) rather than queued, so it isn't left waiting where rescheduling (which clears pending
