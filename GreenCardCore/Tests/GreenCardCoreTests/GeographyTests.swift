@@ -37,15 +37,62 @@ final class GeographyTests: XCTestCase {
         for (name, lat, lon) in places { XCTAssertEqual(region(lat, lon), .abroad, name) }
     }
 
-    /// Twin cities across a border are too close for the coarse outline: they never move the count either way.
-    func testBorderTownsAreUncertain() {
+    /// Twin cities across a border, a few km from the line (Natural Earth 1:10m borders, DECISIONS #30).
+    func testTwinCitiesAreOnTheRightSide() {
+        let us: [(String, Double, Double)] = [
+            ("Detroit (Midtown)", 42.3594, -83.0647), ("San Diego", 32.7157, -117.1611), ("San Ysidro", 32.5556, -117.047),
+            ("El Paso (Five Points)", 31.78, -106.46), ("Buffalo", 42.8864, -78.8784), ("Point Roberts, WA", 48.98, -123.06),
+            ("Calexico", 32.6789, -115.4989), ("Laredo", 27.5306, -99.4803), ("Sault Ste. Marie MI", 46.495, -84.345),
+            ("Champlain NY", 44.987, -73.446), ("Imperial Beach", 32.5839, -117.1131)
+        ]
+        let abroad: [(String, Double, Double)] = [
+            ("Windsor (south)", 42.27, -83.0), ("Tijuana (Zona Río)", 32.525, -117.02), ("Ciudad Juárez (centro)", 31.7389, -106.487),
+            ("Niagara Falls ON", 43.0896, -79.0849), ("Mexicali", 32.6245, -115.4523), ("Nuevo Laredo", 27.48, -99.516),
+            ("Matamoros", 25.869, -97.5027), ("Nogales, Sonora", 31.308, -110.942), ("Tsawwassen BC", 49.017, -123.085),
+            ("Campobello NB", 44.88, -66.93), ("Beaver Creek YT", 62.383, -140.875)
+        ]
+        for (name, lat, lon) in us { XCTAssertEqual(region(lat, lon), .unitedStates, name) }
+        for (name, lat, lon) in abroad { XCTAssertEqual(region(lat, lon), .abroad, name) }
+    }
+
+    /// Right at the line (within the 1.5 km margin, or 5 km of a typed-in sea boundary) the app doesn't guess.
+    func testRightAtTheBorderIsUncertain() {
         let places: [(String, Double, Double)] = [
-            ("Detroit", 42.33, -83.05), ("Windsor", 42.30, -83.02), ("Buffalo", 42.886, -78.878), ("Niagara Falls ON", 43.09, -79.08),
-            ("El Paso", 31.76, -106.49), ("Ciudad Juárez", 31.69, -106.42), ("Tijuana center", 32.53, -117.03),
-            ("Nogales AZ", 31.34, -110.94), ("Laredo", 27.5, -99.5), ("Calais ME", 45.19, -67.28), ("Blaine WA", 49.0, -122.75),
-            ("Point Roberts", 48.98, -123.07), ("Sault Ste. Marie", 46.5, -84.35)
+            ("Detroit (downtown riverfront)", 42.3314, -83.0458), ("El Paso (downtown)", 31.7587, -106.4869),
+            ("Tijuana (centro)", 32.5333, -117.0333), ("Blaine WA", 49.0, -122.75), ("Calais ME", 45.19, -67.28),
+            ("Derby Line VT", 45.004, -72.099), ("Lubec ME", 44.86, -66.98), ("Brownsville", 25.9017, -97.4975),
+            ("Hyder AK", 55.917, -130.025), ("Playas de Tijuana", 32.52, -117.12)
         ]
         for (name, lat, lon) in places { XCTAssertEqual(region(lat, lon), .uncertain, name) }
+    }
+
+    /// Natural Earth drew the straight lines up to about 1 km off; they're snapped back. Half a km either side must never be
+    /// the wrong country, and 2 km either side must be the right one.
+    func testTreatyLinesAreExact() {
+        let km = 1 / 111.2
+        for lon in [-122.5, -117.0, -110.0, -104.0, -97.5] {          // 49th parallel
+            XCTAssertNotEqual(region(49 - 0.5 * km, lon), .abroad, "49th, \(lon), US side")
+            XCTAssertNotEqual(region(49 + 0.5 * km, lon), .unitedStates, "49th, \(lon), Canada side")
+            XCTAssertEqual(region(49 - 2 * km, lon), .unitedStates, "49th, \(lon)")
+            XCTAssertEqual(region(49 + 2 * km, lon), .abroad, "49th, \(lon)")
+        }
+        for lon in [-108.5, -109.5, -110.5] {                         // 31°20′
+            XCTAssertNotEqual(region(31.3322 + 0.5 * km, lon), .abroad, "31°20′, \(lon)")
+            XCTAssertNotEqual(region(31.3322 - 0.5 * km, lon), .unitedStates, "31°20′, \(lon)")
+            XCTAssertEqual(region(31.3322 + 2 * km, lon), .unitedStates, "31°20′, \(lon)")
+            XCTAssertEqual(region(31.3322 - 2 * km, lon), .abroad, "31°20′, \(lon)")
+        }
+        for lon in [-107.0, -107.8] {                                  // 31°47′
+            XCTAssertNotEqual(region(31.7837 + 0.5 * km, lon), .abroad, "31°47′, \(lon)")
+            XCTAssertNotEqual(region(31.7837 - 0.5 * km, lon), .unitedStates, "31°47′, \(lon)")
+            XCTAssertEqual(region(31.7837 + 2 * km, lon), .unitedStates, "31°47′, \(lon)")
+            XCTAssertEqual(region(31.7837 - 2 * km, lon), .abroad, "31°47′, \(lon)")
+        }
+        for lat in [61.0, 65.0, 69.0] {                                // 141st meridian
+            let kmLon = km / cos(lat * .pi / 180)
+            XCTAssertEqual(region(lat, -141 - 2 * kmLon), .unitedStates, "141°W, \(lat)")
+            XCTAssertEqual(region(lat, -141 + 2 * kmLon), .abroad, "141°W, \(lat)")
+        }
     }
 
     func testBorderAreaNeverCountsAsTheWrongCountry() {
@@ -63,7 +110,10 @@ final class GeographyTests: XCTestCase {
         XCTAssertEqual(region(40.71, -74.01, acc: 80_000), .uncertain)
         // Reduced accuracy widens the border margin: Bellingham is about 28 km from the line.
         XCTAssertEqual(region(48.75, -122.48, acc: 3_000), .unitedStates)
-        XCTAssertEqual(region(48.75, -122.48, acc: 25_000), .uncertain)
+        XCTAssertEqual(region(48.75, -122.48, acc: 27_000), .uncertain)
+        // San Ysidro is about 1.7 km from the line: fine with a precise fix, uncertain with a 500 m one.
+        XCTAssertEqual(region(32.5556, -117.047, acc: 50), .unitedStates)
+        XCTAssertEqual(region(32.5556, -117.047, acc: 500), .uncertain)
     }
 
     func testNearBorderFlag() {
