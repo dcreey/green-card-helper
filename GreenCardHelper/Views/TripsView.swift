@@ -12,6 +12,17 @@ struct TripsView: View {
                     let today = store.today
                     let counter = AbroadCounter(trips: p.trips, today: today)
                     Section {
+                        NavigationLink {
+                            LocationSettingsView()
+                        } label: {
+                            LabeledContent {
+                                Text(store.location.mode == .off ? String(localized: "Off") : String(localized: "On"))
+                            } label: {
+                                Label("Find trips automatically", systemImage: "location")
+                            }
+                        }
+                    }
+                    Section {
                         LabeledContent("Days abroad, last 5 years", value: "\(counter.daysAbroad(from: today.adding(years: -5), to: today))")
                         LabeledContent("Days abroad, last 3 years", value: "\(counter.daysAbroad(from: today.adding(years: -3), to: today))")
                     } footer: {
@@ -22,6 +33,13 @@ struct TripsView: View {
                             LabeledContent("Days abroad so far", value: "\(t.daysAbroad(today: today))")
                             LabeledContent("Back by, to stay at 180 days or fewer", value: Absence.returnBy180(departed: t.departed).formatted)
                             LabeledContent("Back by, to stay under a year", value: Absence.returnByOneYear(departed: t.departed).formatted)
+                            Text("More than 6 months away may break continuous residence for citizenship. A year or more breaks it, and without a reentry permit your green card may no longer get you back in.")
+                                .font(.footnote)
+                            ForEach(["travel-180-days", "continuous-residence", "travel-one-year", "physical-presence"], id: \.self) { id in
+                                if let r = store.rules.rule(id) {
+                                    NavigationLink(r.text(for: AppLanguage.current).title) { RuleDetailView(rule: r) }.font(.footnote)
+                                }
+                            }
                         }
                     }
                     Section("Trips") {
@@ -61,6 +79,9 @@ struct TripRow: View {
                     Text("Since \(trip.departed.formatted)").font(.subheadline).foregroundStyle(.secondary)
                 }
                 if trip.isPlanned(today: today) { Text("Planned").font(.caption.bold()).foregroundStyle(Color.accentColor) }
+                if trip.detected == true {
+                    Label("Found from location: check the dates", systemImage: "location").font(.caption).foregroundStyle(.secondary)
+                }
             }
             Spacer()
             VStack(alignment: .trailing) {
@@ -114,6 +135,7 @@ struct TripEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         var t = trip
+                        t.detected = nil    // the person has checked it
                         if stillAbroad { t.returned = nil } else if t.returned == nil { t.returned = t.departed }
                         if let i = store.profile?.trips.firstIndex(where: { $0.id == t.id }) {
                             store.profile?.trips[i] = t

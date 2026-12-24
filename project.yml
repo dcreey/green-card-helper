@@ -25,6 +25,9 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.reference
         INFOPLIST_KEY_CFBundleLocalizations: [en, es]
+        # Location is optional and off until the person turns it on (Trips → Find trips automatically). Spanish: es.lproj/InfoPlist.strings.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "If you turn on Find trips automatically, the app checks whether your phone is in the US when you open it, to count days abroad and ask if you've moved. Only the day, in or outside the US, and an area rounded to about 1 km are kept, on this phone. Nothing is sent anywhere."
+        INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "If you choose background checks, the app uses the phone's low-power location to notice when you leave or return to the US, or stay 5 days somewhere new, even when it is closed. Only the day, in or outside the US, and an area rounded to about 1 km are kept, on this phone. Nothing is sent anywhere."
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic

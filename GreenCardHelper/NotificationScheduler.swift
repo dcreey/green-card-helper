@@ -4,19 +4,19 @@ import UserNotifications
 /// Turns the reminder plan into local notifications. Local only: nothing leaves the phone, no push server.
 enum NotificationScheduler {
     /// Asks once for permission, then schedules: reminders added before the user taps Allow may be dropped.
-    static func requestPermission(thenScheduleFor profile: Profile?) {
+    static func requestPermission() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             guard granted else { return }
-            DispatchQueue.main.async { reschedule(for: profile) }
+            DispatchQueue.main.async { MainActor.assumeIsolated { Store.shared.rescheduleReminders() } }
         }
     }
 
-    static func reschedule(for profile: Profile?) {
+    static func reschedule(for profile: Profile?, places: PlaceWatch? = nil) {
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
         guard let p = profile else { return }
         let now = Date()
-        for r in ReminderPlanner.plan(p, today: .today()) {
+        for r in ReminderPlanner.plan(p, today: .today(), places: places) {
             var comps = DateComponents(year: r.fireOn.year, month: r.fireOn.month, day: r.fireOn.day, hour: 9)
             comps.calendar = Calendar(identifier: .gregorian)
             guard let fire = comps.calendar?.date(from: comps), fire > now else { continue }
@@ -30,11 +30,36 @@ enum NotificationScheduler {
         }
     }
 
+    /// A one-off notice right after a trip is found from location (scheduled after `reschedule`, which clears pending ones).
+    static func notifyNow(_ event: TripDetector.Event) {
+        let content = UNMutableNotificationContent()
+        let id: String
+        switch event {
+        case .departed(let t):
+            let by = Absence.returnBy180(departed: t.departed).formatted
+            content.title = String(localized: "You're outside the US")
+            content.body = String(localized: "Counting days abroad from \(t.departed.formatted). Come back by \(by) to stay at 180 days or fewer. Check the dates in Trips.")
+            id = "trip-departed-\(t.id)"
+        case .returned(let t):
+            let days = t.daysAbroad(today: .today())
+            content.title = String(localized: "Welcome back")
+            content.body = String(localized: "Trip saved: \(days) days abroad. Check the dates in Trips.")
+            id = "trip-returned-\(t.id)"
+        }
+        content.sound = .default
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    }
+
     static func text(for r: PlannedReminder) -> (String, String) {
         let d = r.about?.formatted ?? ""
         switch r.kind {
         case .addressChangeSoon:
             return (String(localized: "Report your new address"), String(localized: "You moved. Tell USCIS your new address by \(d) (Form AR-11 or your USCIS account)."))
+        case .addressChangeFiveDaysLeft:
+            return (String(localized: "5 days left to report your address"), String(localized: "Tell USCIS your new address by \(d): online in your USCIS account, or Form AR-11 by mail."))
+        case .addressChangePastDue:
+            return (String(localized: "Have you reported your new address?"), String(localized: "The 10 days ended on \(d). Report it now (USCIS account or Form AR-11), then mark it done in the app."))
         case .addressChangeLastDays:
             return (String(localized: "3 days left to report your address"), String(localized: "The deadline to report your new address to USCIS is \(d)."))
         case .renewalOpens:
@@ -58,9 +83,15 @@ enum NotificationScheduler {
         case .naturalizationOpens:
             return (String(localized: "You may be able to apply for citizenship"), String(localized: "By this app's count, you can file Form N-400 starting today. Check the date with USCIS's calculator."))
         case .trip150, .trip170:
-            return (String(localized: "Your trip is getting long"), String(localized: "Come back by \(d) to stay under 180 days abroad."))
+            return (String(localized: "Your trip is getting long"), String(localized: "Come back by \(d) to stay under 180 days abroad. A trip of more than 6 months may break continuous residence for citizenship."))
         case .trip335, .trip355:
-            return (String(localized: "Close to a year abroad"), String(localized: "Come back by \(d) to stay under a year. After a year your card is no longer an entry document."))
+            return (String(localized: "Close to a year abroad"), String(localized: "Come back by \(d) to stay under a year. A year or more breaks continuous residence, and without a reentry permit your card is no longer an entry document."))
+        case .presenceLow5:
+            return (String(localized: "Days in the US are getting low"), String(localized: "For citizenship you need at least 913 days in the US in the 5 years before you apply. If you stay away, you'll be close to that limit. See Trips."))
+        case .presenceLow3:
+            return (String(localized: "Days in the US are getting low"), String(localized: "On the 3-year path you need at least 548 days in the US in the 3 years before you apply. If you stay away, you'll be close to that limit."))
+        case .newPlaceQuestion:
+            return (String(localized: "Have you moved?"), String(localized: "You've been away from home for 5 days. If you moved, you must tell USCIS your new address within 10 days. Open the app to answer."))
         case .reentryPermit:
             return (String(localized: "Long trip coming up"), String(localized: "You leave on \(d). Ask about a reentry permit: you must apply and give fingerprints before you go."))
         case .taxes:

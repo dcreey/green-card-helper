@@ -126,7 +126,7 @@ struct MovedSheet: View {
                     Button("Remind me") {
                         store.profile?.lastMove = moved
                         store.profile?.lastMoveReported = false
-                        NotificationScheduler.requestPermission(thenScheduleFor: store.profile)
+                        NotificationScheduler.requestPermission()
                         dismiss()
                     }
                 }

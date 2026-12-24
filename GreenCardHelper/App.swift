@@ -1,8 +1,22 @@
 import SwiftUI
+import UIKit
+
+/// Starts location monitoring at launch when it's on. iOS relaunches the app in the background for significant-change
+/// and visit events, and only delivers them to a location manager created during launch, so this can't wait for a view.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        MainActor.assumeIsolated {
+            let store = Store.shared
+            if !store.isDemo && store.location.mode != .off { LocationMonitor.shared.apply(mode: store.location.mode) }
+        }
+        return true
+    }
+}
 
 @main
 struct GreenCardHelperApp: App {
-    @StateObject private var store = Store()
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @StateObject private var store = Store.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -11,7 +25,10 @@ struct GreenCardHelperApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             // Refresh reminders each time the app opens: dates like "next April 1" and the 40-reminder window move on.
-            if phase == .active && !store.isDemo { NotificationScheduler.reschedule(for: store.profile) }
+            guard phase == .active && !store.isDemo else { return }
+            store.reloadIfNeeded()
+            store.rescheduleReminders()
+            LocationMonitor.shared.refresh()
         }
     }
 }
@@ -20,6 +37,14 @@ struct RootView: View {
     @EnvironmentObject var store: Store
 
     var body: some View {
+        // "Have you moved?" after 5 days in a row somewhere new. Swiping it away means "ask me later".
+        content.sheet(item: Binding(get: { store.profile == nil ? nil : store.movedQuestion },
+                                    set: { if $0 == nil && store.movedQuestion != nil { NewPlaceRule.snooze(&store.location.places, today: store.today) } })) { stay in
+            MovedQuestionSheet(stay: stay)
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         if store.profile == nil {
             NavigationStack { SetupView(existing: nil) }
         } else {
