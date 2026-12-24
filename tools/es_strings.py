@@ -140,6 +140,7 @@ T = {
 "Days in the US for citizenship (913 in 5 years): too few to apply on \\(file) even if you come back now; enough from about \\(enough), if you take no other trips.":"Días en EE. UU. para la ciudadanía (913 en 5 años): no le alcanzan para solicitar el %1$@ aunque regrese ahora; le alcanzarán desde alrededor del %2$@, si no hace otros viajes.",
 "On the 3-year path (548 in 3 years): about \\(left) more days abroad would still leave enough to apply on \\(file), if you apply as early as allowed and take no other trips.":"En la vía de 3 años (548 en 3 años): con unos %1$lld días más fuera aún tendría suficientes para solicitar el %2$@, si solicita lo antes posible y no hace otros viajes.",
 "On the 3-year path (548 in 3 years): too few to apply on \\(file) even if you come back now; enough from about \\(enough), if you take no other trips.":"En la vía de 3 años (548 en 3 años): no le alcanzan para solicitar el %1$@ aunque regrese ahora; le alcanzarán desde alrededor del %2$@, si no hace otros viajes.",
+"Days in the US for citizenship aren't what limits this trip: the 1-year line comes first.":"Los días en EE. UU. para la ciudadanía no son lo que limita este viaje: antes llega el límite de un año.",
 "Not legal advice.":"No es asesoría legal.",
 "Welcome back":"Bienvenido de vuelta",
 "Trip saved: \\(days) days abroad. Check the dates in Trips.":"Viaje guardado: %1$lld días fuera. Revise las fechas en Viajes.",

@@ -50,6 +50,9 @@ enum NotificationScheduler {
         var parts = [String(localized: "Under 6 months (back by \(fine)): fine. 6 months to a year (back by \(year)): may break continuous residence for citizenship. A year or more needs a reentry permit (Form I-131) filed before you left; without one, be back by \(year).")]
         if let o = n.fiveYear { parts.append(presenceText(o, path: .fiveYear)) }
         if let o = n.threeYear { parts.append(presenceText(o, path: .threeYear)) }
+        if n.oneYearLineComesFirst {
+            parts.append(String(localized: "Days in the US for citizenship aren't what limits this trip: the 1-year line comes first."))
+        }
         parts.append(String(localized: "Not legal advice."))
         return parts.joined(separator: " ")
     }

@@ -113,18 +113,19 @@ enum PresenceWatch {
     /// The day the person would file if the trip ended on `back`: the date the other rules allow, or `back` if later.
     static func filingDay(base: CivilDate, back: CivilDate) -> CivilDate { Swift.max(base, back) }
 
-    /// Assuming the ongoing trip `ongoing` goes on, the first day of coming back (from the day after its departure, up to
-    /// `withinYears`) on which the days in the US before the filing day (`filingDay`) fall below the minimum plus `margin`.
-    /// Nil if that doesn't happen, or on the 3-year path without a citizen spouse. Departure and return days are days in
-    /// the US. Fixed for a given trip and profile, so the reminder fires once rather than every day.
-    /// `margin` and `withinYears` default to the reminder's (30 days, 2 years); the departure notice uses 0 and 5.
-    static func lowDay(_ p: Profile, ongoing: Trip, path: NaturalizationPath, today: CivilDate,
-                       margin: Int = marginDays, withinYears: Int = 2) -> CivilDate? {
+    /// Assuming the ongoing trip `ongoing` goes on, the first day of coming back (from the day after its departure up to
+    /// the last day that keeps it under a year, `Absence.returnByOneYear`) on which the days in the US before the filing
+    /// day (`filingDay`) fall below the minimum plus `margin`. Nil if that doesn't happen, or on the 3-year path without a
+    /// citizen spouse. Not searched past the 1-year line: a trip of a year or more moves the filing date to return + 4 years
+    /// 1 day (2 years 1 day), by which time presence is met, so that line is what limits the trip. Departure and return
+    /// days are days in the US. Fixed for a given trip and profile, so the reminder fires once rather than every day.
+    /// `margin` defaults to the reminder's 30 days; the departure notice uses 0.
+    static func lowDay(_ p: Profile, ongoing: Trip, path: NaturalizationPath, today: CivilDate, margin: Int = marginDays) -> CivilDate? {
         guard let base = NaturalizationCalculator.beforePresence(p, path: path, today: today, excluding: ongoing.id)?.date
         else { return nil }
         let need = path.presenceRequired + margin
         var back = ongoing.departed.adding(days: 1)
-        let stop = ongoing.departed.adding(years: withinYears)
+        let stop = Absence.returnByOneYear(departed: ongoing.departed)
         while back <= stop {
             if present(p, trip: ongoing, back: back, path: path, fileOn: filingDay(base: base, back: back)) < need { return back }
             back = back.adding(days: 1)
@@ -146,7 +147,7 @@ struct PresenceOutlook: Equatable {
 
     init?(_ p: Profile, trip: Trip, path: NaturalizationPath, today: CivilDate) {
         guard let base = NaturalizationCalculator.beforePresence(p, path: path, today: today, excluding: trip.id)?.date,
-              let low = PresenceWatch.lowDay(p, ongoing: trip, path: path, today: today, margin: 0, withinYears: 5)
+              let low = PresenceWatch.lowDay(p, ongoing: trip, path: path, today: today, margin: 0)
         else { return nil }
         let tomorrow = today.adding(days: 1)
         if low <= tomorrow {
@@ -180,12 +181,14 @@ struct DepartureNotice: Equatable {
     /// Back by this day (under a year, `Absence.returnByOneYear`): after `fineUntil`, it may break continuous residence.
     /// From the next day it's a year or more: a reentry permit should have been filed before leaving.
     var underAYearUntil: CivilDate
-    /// Physical presence on the 5-year path (913 days). Nil if it doesn't become short within 5 years of leaving.
+    /// Physical presence on the 5-year path (913 days). Nil if it doesn't become short before the 1-year line.
     var fiveYear: PresenceOutlook?
     /// The same for the 3-year path (548 days), only for someone married to a US citizen.
     var threeYear: PresenceOutlook?
     var daysLeftFiveYear: Int? { fiveYear?.daysLeft }
     var daysLeftThreeYear: Int? { threeYear?.daysLeft }
+    /// Neither path runs short before the 1-year line: that line, not days in the US, limits this trip.
+    var oneYearLineComesFirst: Bool { fiveYear == nil && threeYear == nil }
 
     init(_ p: Profile, trip: Trip, today: CivilDate) {
         self.trip = trip
