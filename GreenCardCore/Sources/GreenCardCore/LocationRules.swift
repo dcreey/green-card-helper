@@ -219,3 +219,66 @@ enum NewPlaceRule {
         w.stay = nil
     }
 }
+
+/// Whether and how the app uses location. Off unless the person turns it on.
+enum LocationMode: String, Codable, CaseIterable {
+    case off
+    /// Checks once each time the app is opened ("While Using" permission).
+    case whenInUse
+    /// Also notices big moves and visits while the app is closed ("Always" permission; low-power services only).
+    case background
+}
+
+/// A reading waiting to be applied (for example while the phone is locked and the profile file can't be opened).
+/// Holds no coordinates beyond the rounded place, and the place only for readings in the US.
+struct QueuedFix: Codable, Hashable {
+    var day: CivilDate
+    var region: PlaceRegion
+    var nearBorder: Bool
+    var place: CoarsePlace?
+}
+
+/// Everything location-related the app keeps, in its own file so "Delete location history" is one step.
+struct LocationData: Codable, Hashable {
+    var mode: LocationMode = .off
+    var travel = TravelState()
+    var places = PlaceWatch()
+    var queue: [QueuedFix] = []
+    /// "Use where I am now as home": the next reading in the US becomes the home area.
+    var setHomeOnNextFix = false
+}
+
+enum LocationProcessor {
+    /// Applies queued readings in order: trips first, then the home area and the new-place check. Returns trip events.
+    static func process(_ data: inout LocationData, trips: inout [Trip]) -> [TripDetector.Event] {
+        var events: [TripDetector.Event] = []
+        for q in data.queue {
+            if let e = TripDetector.apply(LocationFix(day: q.day, region: q.region, nearBorder: q.nearBorder), state: &data.travel, trips: &trips) {
+                events.append(e)
+            }
+            guard let place = q.place, q.region == .unitedStates else {
+                if q.region == .abroad { data.places.stay = nil }
+                continue
+            }
+            if data.setHomeOnNextFix || data.places.home == nil {
+                data.places.home = place
+                data.places.homeSetOn = q.day
+                data.places.stay = nil
+                data.setHomeOnNextFix = false
+                continue
+            }
+            NewPlaceRule.record(place, region: q.region, on: q.day, watch: &data.places)
+        }
+        data.queue = []
+        return events
+    }
+
+    /// "Delete location history": forgets home, places, answers and the trip detector's state. Trips stay (they are the
+    /// person's record) unless `alsoDetectedTrips`, which removes trips the app found and the person never edited.
+    static func deleteHistory(_ data: inout LocationData, trips: inout [Trip], alsoDetectedTrips: Bool) {
+        let mode = data.mode
+        data = LocationData()
+        data.mode = mode
+        if alsoDetectedTrips { trips.removeAll { $0.detected == true } }
+    }
+}

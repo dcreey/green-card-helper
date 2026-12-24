@@ -215,3 +215,56 @@ final class NewPlaceRuleTests: XCTestCase {
         XCTAssertFalse(NewPlaceRule.record(milwaukee, region: .unitedStates, on: d("2027-05-06"), watch: &w))
     }
 }
+
+final class LocationProcessorTests: XCTestCase {
+    let chicago = CoarsePlace(latitude: 41.88, longitude: -87.63)
+    let milwaukee = CoarsePlace(latitude: 43.04, longitude: -87.91)
+
+    func testFirstUSReadingSetsHomeThenStaysAreWatched() {
+        var data = LocationData(mode: .background)
+        var trips: [Trip] = []
+        data.queue = [QueuedFix(day: d("2027-05-01"), region: .unitedStates, nearBorder: false, place: chicago),
+                      QueuedFix(day: d("2027-05-02"), region: .unitedStates, nearBorder: false, place: milwaukee)]
+        XCTAssertTrue(LocationProcessor.process(&data, trips: &trips).isEmpty)
+        XCTAssertEqual(data.places.home, chicago)
+        XCTAssertEqual(data.places.stay?.arrived, d("2027-05-02"))
+        XCTAssertTrue(data.queue.isEmpty)
+    }
+
+    func testTripEventsAndAbroadEndsStay() {
+        var data = LocationData(mode: .background)
+        data.places.home = chicago
+        var trips: [Trip] = []
+        data.queue = [QueuedFix(day: d("2027-05-01"), region: .unitedStates, nearBorder: false, place: milwaukee),
+                      QueuedFix(day: d("2027-05-03"), region: .abroad, nearBorder: false, place: nil)]
+        let events = LocationProcessor.process(&data, trips: &trips)
+        XCTAssertEqual(events.count, 1)
+        XCTAssertNil(data.places.stay)
+        XCTAssertEqual(trips.first?.departed, d("2027-05-01"))
+    }
+
+    func testSetHomeOnNextFix() {
+        var data = LocationData(mode: .whenInUse, setHomeOnNextFix: true)
+        data.places.home = chicago
+        var trips: [Trip] = []
+        data.queue = [QueuedFix(day: d("2027-06-01"), region: .unitedStates, nearBorder: false, place: milwaukee)]
+        _ = LocationProcessor.process(&data, trips: &trips)
+        XCTAssertEqual(data.places.home, milwaukee)
+        XCTAssertFalse(data.setHomeOnNextFix)
+    }
+
+    func testDeleteHistoryKeepsModeAndTypedTrips() {
+        var data = LocationData(mode: .background)
+        data.places.home = chicago
+        data.places.declined = [milwaukee]
+        data.travel.lastUSDay = d("2027-01-01")
+        var trips = [Trip(departed: d("2027-01-01"), returned: d("2027-01-09")),
+                     Trip(departed: d("2027-02-01"), returned: d("2027-02-09"), detected: true)]
+        LocationProcessor.deleteHistory(&data, trips: &trips, alsoDetectedTrips: false)
+        XCTAssertEqual(data, LocationData(mode: .background))
+        XCTAssertEqual(trips.count, 2)
+        LocationProcessor.deleteHistory(&data, trips: &trips, alsoDetectedTrips: true)
+        XCTAssertEqual(trips.count, 1)
+        XCTAssertNil(trips[0].detected)
+    }
+}
