@@ -9,8 +9,7 @@ struct CitizenshipView: View {
                 Section { DisclaimerBanner() }
                 if let p = store.profile {
                     let today = store.today
-                    let results = NaturalizationCalculator.all(p, today: today)
-                    ForEach(results, id: \.path) { r in
+                    ForEach(NaturalizationCalculator.all(p, today: today), id: \.path) { r in
                         Section(r.path == .fiveYear ? "5-year path" : "3-year path (married to a citizen)") {
                             ResultView(result: r, today: today)
                         }
@@ -22,11 +21,7 @@ struct CitizenshipView: View {
                         }
                     }
                     Section("Rules behind this") {
-                        ForEach(["naturalization-5-year", "naturalization-3-year", "physical-presence", "continuous-residence", "state-residence", "selective-service"], id: \.self) { id in
-                            if let rule = store.rules.rule(id) {
-                                NavigationLink(rule.text(for: AppLanguage.current).title) { RuleDetailView(rule: rule) }
-                            }
-                        }
+                        RuleLinks(ids: ["naturalization-5-year", "naturalization-3-year", "physical-presence", "continuous-residence", "state-residence", "selective-service"])
                         Link("Check with USCIS's early filing calculator", destination: URL(string: "https://www.uscis.gov/early-filing-calculator")!)
                     }
                 }
@@ -78,16 +73,11 @@ struct ResultView: View {
 
     private func text(for w: NaturalizationWarning) -> String {
         switch w {
-        case let .presumedBreak(days, departed):
-            return String(localized: "Trip from \(departed.formatted): \(days) days abroad (more than 6 months). USCIS presumes this broke continuous residence unless you show otherwise.")
-        case let .brokenResidence(days, departed):
-            return String(localized: "Trip from \(departed.formatted): \(days) days abroad (a year or more). This breaks continuous residence. Talk to a lawyer.")
-        case .currentlyAbroad:
-            return String(localized: "You are abroad now. The date assumes you come back tomorrow.")
-        case let .stateResidence(met):
-            return String(localized: "You reach 3 months in your state on \(met.formatted). Early filers may count the 3 months before the interview; check with USCIS.")
-        case .noStateDate:
-            return String(localized: "You also need 3 months in your state or USCIS district before filing. Add the date in your details to check it.")
+        case let .presumedBreak(days, departed): return String(localized: "Trip from \(departed.formatted): \(days) days abroad (more than 6 months). USCIS presumes this broke continuous residence unless you show otherwise.")
+        case let .brokenResidence(days, departed): return String(localized: "Trip from \(departed.formatted): \(days) days abroad (a year or more). This breaks continuous residence. Talk to a lawyer.")
+        case .currentlyAbroad: return String(localized: "You are abroad now. The date assumes you come back tomorrow.")
+        case let .stateResidence(met): return String(localized: "You reach 3 months in your state on \(met.formatted). Early filers may count the 3 months before the interview; check with USCIS.")
+        case .noStateDate: return String(localized: "You also need 3 months in your state or USCIS district before filing. Add the date in your details to check it.")
         }
     }
 }

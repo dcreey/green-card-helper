@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// Free and low-cost legal help directories. Official (Department of Justice, USCIS) first, then the nonprofit directory.
 struct LegalHelp: Identifiable {
-    let name: LocalizedStringKey
-    let detail: LocalizedStringKey
+    let name, detail: LocalizedStringKey
     let url: URL
     var id: URL { url }
 
@@ -33,8 +31,7 @@ struct HelpView: View {
             List {
                 Section("Not legal advice") {
                     Text("This app explains general rules from official sources and reminds you of dates. It is not legal advice, does not file anything for you, and cannot decide your case. Rules change, and your situation may have details the app doesn't know about (for example arrests, long trips, past immigration problems, or military service). Check important dates with USCIS and get help from a lawyer or a DOJ-accredited representative.")
-                    Text("Only lawyers and DOJ-accredited representatives may give immigration legal advice. \"Notarios\" and immigration consultants may not.")
-                        .font(.footnote)
+                    Text("Only lawyers and DOJ-accredited representatives may give immigration legal advice. \"Notarios\" and immigration consultants may not.").font(.footnote)
                 }
                 Section("Free and low-cost legal help") {
                     ForEach(LegalHelp.directories) { d in
@@ -67,9 +64,7 @@ struct HelpView: View {
             }
             .confirmationDialog("Delete all data?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive) { store.deleteEverything() }
-            } message: {
-                Text("Your details, trips and reminders will be removed from this phone. This cannot be undone.")
-            }
+            } message: { Text("Your details, trips and reminders will be removed from this phone. This cannot be undone.") }
         }
     }
 }

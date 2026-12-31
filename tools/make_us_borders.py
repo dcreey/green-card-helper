@@ -1,86 +1,61 @@
 #!/usr/bin/env python3
-"""Makes GreenCardCore/Sources/GreenCardCore/USBorderData.swift: the US land and lake borders with Canada and Mexico,
-from Natural Earth 1:10m Admin 0 - Countries (public domain, https://www.naturalearthdata.com/about/terms-of-use/).
-
-Run it from anywhere with plain Python 3 (no packages): `python3 -I tools/make_us_borders.py`. It downloads one pinned file
-(a fixed commit of the Natural Earth repository, release v5.1.2) into a new temporary folder, refuses it unless its SHA-256
-matches the one below, and writes the Swift file. `--input FILE` uses a copy already on disk (still checked). The app never
-downloads anything: only the generated Swift file is committed. See DECISIONS.md #30.
-
-What it does:
-1. Takes the edges the United States polygon shares with Canada and with Mexico (identical vertices in both countries).
-   Natural Earth's country polygons include the Great Lakes and border rivers, so these runs follow the boundary through them.
-   Coasts and sea boundaries aren't shared edges: the app keeps its own offshore outline for those (USGeography.swift).
-2. Moves the vertices that lie on straight treaty lines onto those lines (Natural Earth draws them up to about 0.8 km off):
-   the 49th parallel, the 141st meridian, and the Mexico land boundary lines of 1848 and 1853. River and lake sections are
-   left as Natural Earth draws them (about 1 km accuracy at 1:10m), which is what the app's 1.5 km margin allows for.
-3. Drops vertices that change the line by less than 50 m (Douglas-Peucker) and rounds to 4 decimals (about 11 m).
+"""Generates GreenCardCore/Sources/GreenCardCore/USBorderData.swift from pinned Natural Earth 1:10m data.
+Run: python3 -I tools/make_us_borders.py [--input FILE] (SHA-256 verified; see DECISIONS.md #30).
 """
-import argparse
-import hashlib
-import json
-import math
-import os
-import sys
-import tempfile
-import urllib.request
+import argparse, hashlib, json, math, os, sys, tempfile, urllib.request
 
-# Natural Earth vector, tag v5.1.2 = commit f1890d9f152c896d250a77557a5751a93d494776 (pinned by commit, not tag).
+# Natural Earth vector v5.1.2 (pinned by commit SHA, not tag).
 COMMIT = "f1890d9f152c896d250a77557a5751a93d494776"
 URL = f"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{COMMIT}/geojson/ne_10m_admin_0_countries.geojson"
 SHA256 = "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "GreenCardCore", "Sources", "GreenCardCore", "USBorderData.swift")
+TOLERANCE_KM, SNAP_KM = 0.05, 2.0
 
-TOLERANCE_KM = 0.05
-SNAP_KM = 2.0  # only vertices this close to a treaty line are moved onto it
-
-# Straight treaty lines, (lat, lon) end points. The Mexico points are the boundary's corners (Treaty of Guadalupe Hidalgo,
-# 1848, and the Gadsden Purchase, 1853), the same values the hand-typed outline used.
+# Straight treaty lines, (lat, lon) endpoints (49th parallel, 141st meridian, 1848/1853 Mexico corners).
 LINES = [
-    ((49.0, -123.33), (49.0, -95.153)),               # 49th parallel, Boundary Bay to Lake of the Woods
-    ((69.7, -141.0), (60.3, -141.0)),                  # 141st meridian (Alaska-Yukon)
-    ((31.7837, -106.5284), (31.7837, -108.2084)),      # 31°47′ line west of El Paso
-    ((31.7837, -108.2084), (31.3322, -108.2084)),      # meridian south to 31°20′
-    ((31.3322, -108.2084), (31.3322, -111.0749)),      # 31°20′ line
-    ((31.3322, -111.0749), (32.4943, -114.8131)),      # to the Colorado River
-    ((32.7186, -114.7195), (32.5343, -117.1241)),      # 1848 line, Colorado-Gila junction to the Pacific
+    ((49.0, -123.33), (49.0, -95.153)),
+    ((69.7, -141.0), (60.3, -141.0)),
+    ((31.7837, -106.5284), (31.7837, -108.2084)),
+    ((31.7837, -108.2084), (31.3322, -108.2084)),
+    ((31.3322, -108.2084), (31.3322, -111.0749)),
+    ((31.3322, -111.0749), (32.4943, -114.8131)),
+    ((32.7186, -114.7195), (32.5343, -117.1241)),
 ]
 
-
-def fetch(path):
-    if path is None:
-        tmp = tempfile.mkdtemp(prefix="natural-earth-")
-        path = os.path.join(tmp, "ne_10m_admin_0_countries.geojson")
-        print(f"Downloading {URL}", file=sys.stderr)
-        urllib.request.urlretrieve(URL, path)
-    digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+def _load_checked(path):
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    digest = hashlib.sha256(raw).hexdigest()
     if digest != SHA256:
         sys.exit(f"SHA-256 mismatch for {path}: got {digest}, expected {SHA256}")
-    return json.load(open(path, encoding="utf-8"))
+    return json.loads(raw.decode("utf-8"))
 
+def fetch(path):
+    if path is not None:
+        return _load_checked(path)
+    with tempfile.TemporaryDirectory(prefix="natural-earth-") as tmp:
+        dest = os.path.join(tmp, "ne_10m_admin_0_countries.geojson")
+        print(f"Downloading {URL}", file=sys.stderr)
+        urllib.request.urlretrieve(URL, dest)
+        return _load_checked(dest)
 
 def rings(feature):
     g = feature["geometry"]
     polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
     return [r for p in polys for r in p]
 
-
 def key(p):
     return (round(p[0], 7), round(p[1], 7))
 
-
 def shared_runs(us_rings, other_rings):
-    """Runs of consecutive US vertices (in the US ring's order) that are also vertices of the other country, as (lat, lon)."""
     other = {key(p) for r in other_rings for p in r}
     out = []
     for r in us_rings:
         pts = r[:-1]
-        n = len(pts)
         shared = [key(p) in other for p in pts]
         if all(shared) or sum(shared) < 2:
             continue
-        start = shared.index(False)
-        cur = []
+        start, n, cur = shared.index(False), len(pts), []
         for k in range(n):
             j = (start + 1 + k) % n
             if shared[j]:
@@ -93,31 +68,27 @@ def shared_runs(us_rings, other_rings):
             out.append(cur)
     return out
 
-
-def local_km(lat0):
-    return 111.2 * math.cos(math.radians(lat0)), 111.2
-
+def project_km(p, a, b, clamp=True):
+    kx, ky = 111.2 * math.cos(math.radians(p[0])), 111.2
+    ax, ay = (a[1] - p[1]) * kx, (a[0] - p[0]) * ky
+    dx, dy = (b[1] - p[1]) * kx - ax, (b[0] - p[0]) * ky - ay
+    l2 = dx * dx + dy * dy
+    t = 0.0 if l2 == 0 else -(ax * dx + ay * dy) / l2
+    if clamp:
+        t = max(0.0, min(1.0, t))
+    px, py = ax + t * dx, ay + t * dy
+    return t, math.hypot(px, py), px / kx, py / ky
 
 def snap(p, report):
-    """(new point, index of the treaty line it was moved onto or None)."""
-    lat, lon = p
-    kx, ky = local_km(lat)
-    for i, ((alat, alon), (blat, blon)) in enumerate(LINES):
-        ax, ay = (alon - lon) * kx, (alat - lat) * ky
-        bx, by = (blon - lon) * kx, (blat - lat) * ky
-        dx, dy = bx - ax, by - ay
-        t = -(ax * dx + ay * dy) / (dx * dx + dy * dy)
-        if 0 <= t <= 1:
-            px, py = ax + t * dx, ay + t * dy
-            d = math.hypot(px, py)
-            if d < SNAP_KM:
-                report[i] = max(report.get(i, 0), d)
-                return (lat + py / ky, lon + px / kx), i
+    for i, (a, b) in enumerate(LINES):
+        t, d, dlon, dlat = project_km(p, a, b, clamp=False)
+        if 0 <= t <= 1 and d < SNAP_KM:
+            report[i] = max(report.get(i, 0), d)
+            return (p[0] + dlat, p[1] + dlon), i
     return p, None
 
-
 def snap_run(run, report):
-    """Snaps a run and puts back the treaty corners Natural Earth cuts (where the line changes, at a shared end point)."""
+    """Snaps a run and restores treaty corners cut by Natural Earth where adjacent lines meet."""
     out, prev = [], None
     for p in run:
         q, line = snap(p, report)
@@ -131,33 +102,21 @@ def snap_run(run, report):
         prev = line if line is not None else prev
     return out
 
-
-def seg_dist_km(p, a, b):
-    kx, ky = local_km(p[0])
-    ax, ay = (a[1] - p[1]) * kx, (a[0] - p[0]) * ky
-    bx, by = (b[1] - p[1]) * kx, (b[0] - p[0]) * ky
-    dx, dy = bx - ax, by - ay
-    l2 = dx * dx + dy * dy
-    t = 0 if l2 == 0 else max(0, min(1, -(ax * dx + ay * dy) / l2))
-    return math.hypot(ax + t * dx, ay + t * dy)
-
-
 def simplify(pts, tol):
     keep = [False] * len(pts)
     keep[0] = keep[-1] = True
     stack = [(0, len(pts) - 1)]
     while stack:
         i, j = stack.pop()
-        best, idx = 0, None
+        best, idx = 0.0, None
         for k in range(i + 1, j):
-            d = seg_dist_km(pts[k], pts[i], pts[j])
+            d = project_km(pts[k], pts[i], pts[j])[1]
             if d > best:
                 best, idx = d, k
         if idx is not None and best > tol:
             keep[idx] = True
             stack += [(i, idx), (idx, j)]
     return [p for p, k in zip(pts, keep) if k]
-
 
 def swift_array(name, doc, pts):
     lines = [f"    /// {doc}", f"    static let {name}: [Double] = ["]
@@ -168,19 +127,13 @@ def swift_array(name, doc, pts):
     lines.append("    ]")
     return "\n".join(lines)
 
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", help="a copy of ne_10m_admin_0_countries.geojson already on disk")
-    args = ap.parse_args()
-    data = fetch(args.input)
+    ap.add_argument("--input", help="local copy of ne_10m_admin_0_countries.geojson")
+    data = fetch(ap.parse_args().input)
     by = {f["properties"]["ADM0_A3"]: f for f in data["features"]}
     us = rings(by["USA"])
-
-    canada = shared_runs(us, rings(by["CAN"]))
-    mexico = shared_runs(us, rings(by["MEX"]))
-    # Expected: lower 48 (Blaine to the St. Croix), Alaska (Beaufort Sea to
-    # Portland Canal), a 2-vertex piece at Point Roberts (covered by the 49th parallel in the app's outline), and Mexico.
+    canada, mexico = shared_runs(us, rings(by["CAN"])), shared_runs(us, rings(by["MEX"]))
     lower48 = max((r for r in canada if r[0][1] > -125 and r[0][0] < 50), key=len)
     alaska = max((r for r in canada if r[0][0] > 60), key=len)
     mex = max(mexico, key=len)
@@ -191,18 +144,16 @@ def main():
     if not (mex[0][1] > -97.5 and mex[-1][1] < -117):
         sys.exit("unexpected US-Mexico run")
 
-    report = {}
-    out = {}
+    report, out = {}, {}
     for name, run in (("canadaLower48", lower48), ("canadaAlaska", alaska), ("mexico", mex)):
-        snapped = snap_run(run, report)
-        out[name] = simplify(snapped, TOLERANCE_KM)
+        out[name] = simplify(snap_run(run, report), TOLERANCE_KM)
         print(f"{name}: {len(run)} vertices, {len(out[name])} after simplifying", file=sys.stderr)
     for i, d in sorted(report.items()):
         print(f"  treaty line {i}: moved up to {d:.2f} km", file=sys.stderr)
 
     swift = "\n".join([
         "// Generated by tools/make_us_borders.py. Don't edit: change the script and run it again.",
-        "// Source: Natural Earth 1:10m Admin 0 - Countries, v5.1.2 (commit " + COMMIT[:12] + "), public domain.",
+        f"// Source: Natural Earth 1:10m Admin 0 - Countries, v5.1.2 (commit {COMMIT[:12]}), public domain.",
         "// Edges the US shares with Canada and Mexico, with the straight treaty lines snapped onto them; latitude, longitude pairs.",
         "",
         "enum USBorderData {",
@@ -215,7 +166,6 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(swift)
     print(f"Wrote {os.path.normpath(OUT)}", file=sys.stderr)
-
 
 if __name__ == "__main__":
     main()

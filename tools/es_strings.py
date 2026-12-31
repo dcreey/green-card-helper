@@ -27,9 +27,7 @@ T = {
 "You may be able to apply for citizenship":"Es posible que ya pueda solicitar la ciudadanía",
 "By this app's count, you can file Form N-400 starting today. Check the date with USCIS's calculator.":"Según el cálculo de esta app, puede presentar el Formulario N-400 desde hoy. Verifique la fecha con la calculadora de USCIS.",
 "Your trip is getting long":"Su viaje se está alargando",
-"Come back by \\(d) to stay under 180 days abroad.":"Regrese a más tardar el %1$@ para no pasar de 180 días fuera.",
 "Close to a year abroad":"Casi un año en el extranjero",
-"Come back by \\(d) to stay under a year. After a year your card is no longer an entry document.":"Regrese a más tardar el %1$@ para no llegar a un año. Después de un año su tarjeta ya no sirve como documento de entrada.",
 "Long trip coming up":"Se acerca un viaje largo",
 "You leave on \\(d). Ask about a reentry permit: you must apply and give fingerprints before you go.":"Sale el %1$@. Pregunte por un permiso de reingreso: debe solicitarlo y dar sus huellas antes de salir.",
 "Tax returns are due soon":"Se acerca la fecha de los impuestos",
@@ -184,7 +182,8 @@ EXTRA = ["Save", "Start", "Set up", "Edit trip", "5-year path", "3-year path (ma
 def main():
     found = []
     for f in sorted(glob.glob(os.path.join(ROOT, "GreenCardHelper", "**", "*.swift"), recursive=True)):
-        found += LITERAL.findall(open(f, encoding="utf-8").read())
+        with open(f, encoding="utf-8") as fh:
+            found += LITERAL.findall(fh.read())
     missing = sorted({k for k in found + EXTRA if k not in T})
     if missing:
         print("Missing Spanish for:", *missing, sep="\n  ")
@@ -206,7 +205,8 @@ def main():
                 seen.add(k)
                 out.append('"%s" = "%s";' % (k, es))
     path = os.path.join(ROOT, "GreenCardHelper", "Resources", "es.lproj", "Localizable.strings")
-    open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
     print(len(seen), "entries written to", os.path.relpath(path, ROOT))
 
 if __name__ == "__main__":

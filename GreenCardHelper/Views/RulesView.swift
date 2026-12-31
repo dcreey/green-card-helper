@@ -2,12 +2,7 @@ import SwiftUI
 
 struct RulesView: View {
     @EnvironmentObject var store: Store
-    /// `-rule <id>` opens one rule at launch (used to take screenshots).
-    @State private var path: [String] = {
-        let args = ProcessInfo.processInfo.arguments
-        if let i = args.firstIndex(of: "-rule"), i + 1 < args.count { return [args[i + 1]] }
-        return []
-    }()
+    @State private var path: [String] = launchArg("-rule").map { [$0] } ?? []
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -16,9 +11,7 @@ struct RulesView: View {
                 Section {
                     ForEach(store.rules.rules) { rule in
                         let t = rule.text(for: AppLanguage.current)
-                        NavigationLink {
-                            RuleDetailView(rule: rule)
-                        } label: {
+                        NavigationLink { RuleDetailView(rule: rule) } label: {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(t.title).font(.headline)
                                 Text(t.summary).font(.subheadline).foregroundStyle(.secondary)
@@ -66,7 +59,6 @@ struct RuleDetailView: View {
                 DisclaimerBanner()
             }
         }
-        .navigationTitle(t.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(t.title).navigationBarTitleDisplayMode(.inline)
     }
 }
